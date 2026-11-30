@@ -1,0 +1,85 @@
+---
+import { galleryItems, galleryTabs } from '../data/gallery';
+const base = import.meta.env.BASE_URL;
+const asset = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
+---
+
+<div class="gallery-tabs" role="tablist" aria-label="Фильтр работ">
+  {galleryTabs.map((tab, i) => (
+    <button
+      class={`gallery-tab${i === 0 ? ' active' : ''}`}
+      role="tab"
+      aria-selected={i === 0 ? 'true' : 'false'}
+      data-filter={tab.id}
+    >
+      {tab.label}
+    </button>
+  ))}
+</div>
+
+<div id="gallery-grid" class="gallery-grid">
+  {galleryItems.map((item) => (
+    <figure
+      class="gallery-card"
+      data-category={item.category}
+      data-src={asset(item.src)}
+      data-alt={item.alt}
+    >
+      <img src={asset(item.src)} alt={item.alt} loading="lazy" />
+      <figcaption>{item.caption}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">&times;</button>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.gallery-tab');
+  const cards = document.querySelectorAll<HTMLElement>('.gallery-card');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+  const closeBtn = document.getElementById('lightbox-close');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      const filter = tab.dataset.filter;
+      cards.forEach((card) => {
+        card.style.display =
+          filter === 'all' || card.dataset.category === filter ? '' : 'none';
+      });
+    });
+  });
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const src = card.dataset.src;
+      const alt = card.dataset.alt ?? '';
+      if (!src || !lightbox || !lightboxImg) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = alt;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  const close = () => {
+    lightbox?.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+  closeBtn?.addEventListener('click', close);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+  });
+</script>

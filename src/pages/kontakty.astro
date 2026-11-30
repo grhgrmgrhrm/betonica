@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { siteConfig } from '../lib/siteConfig';
+const base = import.meta.env.BASE_URL;
+---
+
+<Base
+  title={`Контакты — ${siteConfig.name} в Витебске`}
+  description={`Позвоните или напишите в мессенджер: ${siteConfig.name}. ${siteConfig.geo.primary}. ${siteConfig.hours.text}.`}
+>
+  <div class="page-hero">
+    <div class="container">
+      <div class="crumbs"><a href={base}>Главная</a> / Контакты</div>
+      <h1>Контакты</h1>
+      <p>{siteConfig.geo.primary} · {siteConfig.geo.russia}</p>
+    </div>
+  </div>
+
+  <div class="contact-cards">
+    <div class="contact-card">
+      <h3>Телефон</h3>
+      <p><a class="big-phone" href={siteConfig.phones.href}>{siteConfig.phones.display}</a></p>
+      <p>Быстрее всего — позвонить или отправить фото задачи в мессенджер: оценим за 5 минут.</p>
+    </div>
+
+    <div class="contact-card">
+      <h3>Мессенджеры</h3>
+      <p><a href={siteConfig.messengers.viber} rel="noopener">Viber</a></p>
+      <p><a href={siteConfig.messengers.telegram} rel="noopener">Telegram</a></p>
+      <p><a href={siteConfig.messengers.whatsapp} rel="noopener">WhatsApp</a></p>
+      <p><a href={siteConfig.messengers.max} rel="noopener">MAX</a></p>
+    </div>
+
+    <div class="contact-card">
+      <h3>Режим работы</h3>
+      <p>{siteConfig.hours.text}</p>
+      <p>Выезд по Витебску — в течение 2 часов. По области — по договорённости.</p>
+    </div>
+
+    <div class="contact-card">
+      <h3>Адрес и география</h3>
+      <p><a href={siteConfig.address.mapsUrl} target="_blank" rel="noopener" data-maps="1">{siteConfig.address.text}</a></p>
+      <p>{siteConfig.geo.primary}: {siteConfig.geo.cities.join(', ')} и другие города области.</p>
+      <p>{siteConfig.geo.russia}</p>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { faqItems } from '../data/faq';
+import { siteConfig } from '../lib/siteConfig';
+const base = import.meta.env.BASE_URL;
+---
+
+<Base
+  title={`Частые вопросы — ${siteConfig.name}`}
+  description="Ответы на частые вопросы: цены, выезд по Витебску и области, чистовое бурение без воды, поиск протечек, скидки и работа с организациями."
+>
+  <div class="page-hero">
+    <div class="container">
+      <div class="crumbs"><a href={base}>Главная</a> / Вопросы</div>
+      <h1>Частые вопросы</h1>
+      <p>Не нашли ответ — позвоните или напишите в мессенджер, ответим за 5 минут.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container" style="max-width:860px">
+      <FaqAccordion items={faqItems} />
+    </div>
+  </section>
+</Base>

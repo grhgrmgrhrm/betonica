@@ -1,0 +1,82 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { siteConfig } from '../../lib/siteConfig';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({
+    params: { slug: service.id },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service);
+const base = import.meta.env.BASE_URL;
+
+const all = await getCollection('services');
+const byId = new Map(all.map((s) => [s.id, s]));
+const related = service.data.related
+  .map((id) => byId.get(id))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s))
+  .slice(0, 3);
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.data.title,
+  description: service.data.description,
+  url: `${siteConfig.domain}/uslugi/${service.id}/`,
+  provider: { '@type': 'GeneralContractor', name: siteConfig.name },
+  areaServed: ['Витебск', 'Витебская область', 'Беларусь', 'Россия'],
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: siteConfig.domain },
+    { '@type': 'ListItem', position: 2, name: 'Услуги', item: `${siteConfig.domain}/uslugi/` },
+    { '@type': 'ListItem', position: 3, name: service.data.label, item: `${siteConfig.domain}/uslugi/${service.id}/` },
+  ],
+};
+---
+
+<Base title={service.data.metaTitle} description={service.data.description} jsonLd={[serviceJsonLd, breadcrumbJsonLd]}>
+  <div class="page-hero">
+    <div class="container">
+      <div class="crumbs">
+        <a href={base}>Главная</a> / <a href={`${base}uslugi/`}>Услуги</a> / {service.data.label}
+      </div>
+      <h1>{service.data.title}</h1>
+      {service.data.badge && <p style="color:#fb923c;font-weight:700">{service.data.badge}</p>}
+    </div>
+  </div>
+
+  <article class="service-article">
+    <Content />
+
+    <div class="price-note">
+      <strong>{siteConfig.priceNote}</strong> Оплата — наличными или безналичным расчётом.
+    </div>
+
+    <div class="service-cta">
+      <a class="btn btn-primary" href={siteConfig.phones.href}>Позвонить</a>
+      <a class="btn btn-outline" href={siteConfig.messengers.viber} rel="noopener">Отправить фото в Viber</a>
+      <a class="btn btn-outline" href={siteConfig.messengers.telegram} rel="noopener">Написать в Telegram</a>
+    </div>
+
+    {related.length > 0 && (
+      <div class="related">
+        <h3>Похожие услуги</h3>
+        <div class="related-grid">
+          {related.map((r) => (
+            <a href={`${base}uslugi/${r.id}/`}>{r.data.label} →</a>
+          ))}
+        </div>
+      </div>
+    )}
+  </article>
+</Base>

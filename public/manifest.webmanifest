@@ -1,0 +1,28 @@
+{
+  "name": "Бетоника Витебск — алмазное бурение и резка бетона",
+  "short_name": "Бетоника",
+  "description": "Алмазное бурение, резка бетона, поиск течей и сложные работы под ключ в Витебске и области.",
+  "start_url": "/betonica/",
+  "scope": "/betonica/",
+  "display": "standalone",
+  "lang": "ru",
+  "theme_color": "#1f2430",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "/betonica/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/betonica/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/betonica/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Позвонить",
+      "short_name": "Позвонить",
+      "url": "tel:+375XXXXXXXXX"
+    },
+    {
+      "name": "Все услуги",
+      "short_name": "Услуги",
+      "url": "/betonica/uslugi/"
+    }
+  ]
+}

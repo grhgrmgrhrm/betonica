@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { siteConfig } from '../../lib/siteConfig';
+
+const categoryLabels: Record<string, string> = {
+  beton: 'Бетонные работы',
+  diagnostika: 'Диагностика и обследование',
+  inzheneriya: 'Инженерные работы',
+  vodoemy: 'Водоёмы и благоустройство',
+};
+
+const base = import.meta.env.BASE_URL;
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const groups = Object.keys(categoryLabels).map((cat) => ({
+  id: cat,
+  label: categoryLabels[cat],
+  items: services.filter((s) => s.data.category === cat),
+})).filter((g) => g.items.length > 0);
+---
+
+<Base
+  title={`Услуги — ${siteConfig.name} в Витебске`}
+  description={`Все услуги ${siteConfig.name}: алмазное бурение, резка и демонтаж бетона, поиск коммуникаций, протечек, видеоосмотр, георадар, водолазы, пруды и пляжи под ключ.`}
+>
+  <div class="page-hero">
+    <div class="container">
+      <div class="crumbs"><a href={base}>Главная</a> / Услуги</div>
+      <h1>Все услуги</h1>
+      <p>{siteConfig.priceNote}</p>
+    </div>
+  </div>
+
+  <div class="uslugi-groups">
+    {groups.map((g) => (
+      <section>
+        <h2>{g.label}</h2>
+        <div class="uslugi-list">
+          {g.items.map((s) => (
+            <a href={`${base}uslugi/${s.id}/`}>
+              <span>{s.data.label}</span>
+              <span class="arrow">→</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,59 @@
+---
+import { siteConfig } from '../lib/siteConfig';
+import { getCollection } from 'astro:content';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const topServices = services.slice(0, 6);
+const base = import.meta.env.BASE_URL;
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Бетоника — Витебск</h4>
+        <ul>
+          <li>{siteConfig.tagline}</li>
+          <li>Минимальный выезд — от 80 BYN.</li>
+          <li>Гарантия на работы — 12 месяцев.</li>
+        </ul>
+        <h4 style="margin-top:20px">География</h4>
+        <ul>
+          <li>{siteConfig.geo.primary}</li>
+          <li>{siteConfig.geo.cities.join(', ')}</li>
+          <li>{siteConfig.geo.russia}</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Услуги</h4>
+        <ul>
+          {topServices.map((s) => (
+            <li><a href={`${base}uslugi/${s.id}/`}>{s.data.label}</a></li>
+          ))}
+          <li><a href={`${base}uslugi/`}>Все услуги →</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href={siteConfig.phones.href}>{siteConfig.phones.display}</a></li>
+          <li><a href={siteConfig.messengers.viber} rel="noopener">Viber</a></li>
+          <li><a href={siteConfig.messengers.telegram} rel="noopener">Telegram</a></li>
+          <li><a href={siteConfig.messengers.whatsapp} rel="noopener">WhatsApp</a></li>
+          <li>{siteConfig.hours.text}</li>
+          <li><a href={siteConfig.address.mapsUrl} target="_blank" rel="noopener">{siteConfig.address.text}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>
+        {siteConfig.legal.entity} · {siteConfig.legal.unp} · {siteConfig.legal.address}
+        <br />{siteConfig.legal.reg}
+        <br />© {new Date().getFullYear()} {siteConfig.name}. Все права защищены.
+      </p>
+    </div>
+  </div>
+</footer>
