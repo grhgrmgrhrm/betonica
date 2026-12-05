@@ -6,7 +6,7 @@ label: 'Резка, слом и вынос бетона'
 order: 2
 category: 'beton'
 cta: 'Рассчитать демонтаж'
-related: ['almaznoe-burenie', 'poisk-kommunikacij-v-stenah']
+related: ['almaznoe-burenie', 'poisk-kommunikaciy-v-stenah']
 ---
 
 ## Демонтаж любой сложности «под ключ» с вывозом мусора

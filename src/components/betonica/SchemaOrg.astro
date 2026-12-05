@@ -1,0 +1,46 @@
+---
+import { siteConfig } from '~/lib/siteConfig';
+
+// Schema.org JSON-LD: LocalBusiness/GeneralContractor на каждой странице,
+// плюс дополнительные схемы страницы через prop jsonLd (FAQPage, Service и т.д.).
+
+interface Props {
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { jsonLd } = Astro.props;
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  name: siteConfig.name,
+  description: siteConfig.tagline,
+  url: siteConfig.domain,
+  telephone: siteConfig.phones.href.replace('tel:', ''),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Витебск',
+    addressRegion: 'Витебская область',
+    addressCountry: 'BY',
+    streetAddress: siteConfig.legal.address,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: siteConfig.hours.opens,
+      closes: siteConfig.hours.closes,
+    },
+  ],
+  areaServed: [
+    { '@type': 'City', name: 'Витебск' },
+    { '@type': 'AdministrativeArea', name: 'Витебская область' },
+    { '@type': 'Country', name: 'Беларусь' },
+    { '@type': 'Country', name: 'Россия' },
+  ],
+};
+
+const allJsonLd = [localBusiness, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+---
+
+{allJsonLd.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}

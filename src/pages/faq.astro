@@ -1,26 +1,30 @@
 ---
-import Base from '../layouts/Base.astro';
-import FaqAccordion from '../components/FaqAccordion.astro';
-import { faqItems } from '../data/faq';
-import { siteConfig } from '../lib/siteConfig';
-const base = import.meta.env.BASE_URL;
+import PageLayout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { faqItems } from '~/data/faq';
+import { siteConfig } from '~/lib/siteConfig';
+
+const metadata = {
+  title: 'Частые вопросы о бурении, резке бетона и диагностике в Витебске',
+  description:
+    'Цены и выезд, чистовое бурение в готовом ремонте, поиск течи тёплого пола, работа по области и выезд в регионы — ответы на частые вопросы.',
+};
+
 ---
 
-<Base
-  title={`Частые вопросы — ${siteConfig.name}`}
-  description="Ответы на частые вопросы: цены, выезд по Витебску и области, чистовое бурение без воды, поиск протечек, скидки и работа с организациями."
->
-  <div class="page-hero">
-    <div class="container">
-      <div class="crumbs"><a href={base}>Главная</a> / Вопросы</div>
-      <h1>Частые вопросы</h1>
-      <p>Не нашли ответ — позвоните или напишите в мессенджер, ответим за 5 минут.</p>
-    </div>
-  </div>
+<PageLayout metadata={metadata}>
+  <HeroText title="Частые вопросы" subtitle="Цены, выезд, чистота работы и география — коротко и честно." />
 
-  <section>
-    <div class="container" style="max-width:860px">
-      <FaqAccordion items={faqItems} />
-    </div>
-  </section>
-</Base>
+  <FAQs columns={1} schema items={faqItems.map((f) => ({ title: f.question, description: f.answer }))} />
+
+  <CallToAction
+    title="Остался вопрос?"
+    subtitle="Позвоните или напишите в мессенджер — ответим за 5 минут."
+    actions={[
+      { variant: 'primary', text: 'Позвонить', href: siteConfig.phones.href, icon: 'tabler:phone' },
+      { text: 'Написать в Telegram', href: siteConfig.messengers.telegram, icon: 'tabler:brand-telegram', target: '_blank' },
+    ]}
+  />
+</PageLayout>

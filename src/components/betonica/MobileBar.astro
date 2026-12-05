@@ -1,0 +1,32 @@
+---
+import { Icon } from 'astro-icon/components';
+import { siteConfig } from '~/lib/siteConfig';
+
+// Фиксированная нижняя панель на смартфонах: «Позвонить» + «Viber / Оценка по фото».
+// Всегда под большим пальцем при прокрутке (ТЗ). На десктопе скрыта.
+---
+
+<div
+  class="fixed inset-x-0 bottom-0 z-40 md:hidden border-t border-gray-200 bg-page/95 backdrop-blur shadow-[0_-8px_24px_rgb(0_0_0/0.08)]"
+  role="navigation"
+  aria-label="Быстрая связь"
+  style="padding-bottom: env(safe-area-inset-bottom);"
+>
+  <div class="flex gap-3 px-4 py-3">
+    <a
+      href={siteConfig.phones.href}
+      class="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white shadow-sm"
+    >
+      <Icon name="tabler:phone" class="h-5 w-5" />
+      Позвонить
+    </a>
+    <a
+      href={siteConfig.messengers.viber}
+      rel="noopener"
+      class="flex-1 inline-flex items-center justify-center gap-2 rounded-lg border border-primary/40 bg-primary/10 px-4 py-3 text-sm font-semibold text-primary"
+    >
+      <Icon name="tabler:brand-viber" class="h-5 w-5" />
+      Viber / по фото
+    </a>
+  </div>
+</div>

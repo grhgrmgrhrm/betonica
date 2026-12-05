@@ -1,211 +1,164 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import GalleryTabs from '../components/GalleryTabs.astro';
-import FaqAccordion from '../components/FaqAccordion.astro';
-import { faqItems } from '../data/faq';
-import { siteConfig } from '../lib/siteConfig';
+import PageLayout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features3 from '~/components/widgets/Features3.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ServiceCircles from '~/components/betonica/ServiceCircles.astro';
+import GalleryTabs from '~/components/betonica/GalleryTabs.astro';
+import { faqItems } from '~/data/faq';
+import { siteConfig } from '~/lib/siteConfig';
 
-const base = import.meta.env.BASE_URL;
-
-const categoryLabels: Record<string, string> = {
-  beton: 'Бетонные работы',
-  diagnostika: 'Диагностика',
-  inzheneriya: 'Инженерные работы',
-  vodoemy: 'Водоёмы и благоустройство',
-};
-const iconMap: Record<string, string> = {
-  'almaznoe-burenie': 'burenie',
-  'rezka-i-demontazh': 'rezka',
-  'poisk-kommunikacij-v-stenah': 'poisk-steny',
-  'poisk-protechek': 'proteki',
-  'videodiagnostika': 'video',
-  'otkachka-vody': 'otkachka',
-  'georadar': 'georadar',
-  'vodolaznye-raboty': 'vodolaz',
-  'prudy': 'prudy',
-  'plyazhi': 'plyazh',
-  'fontany': 'fontany',
+const metadata = {
+  title: 'Алмазное бурение, резка бетона и сложные работы «под ключ» в Витебске',
+  description:
+    'Алмазное бурение до Ø600 мм, резка и демонтаж бетона, поиск течей и коммуникаций, водолазные работы в Витебске и области. Выезд от 80 BYN — цена за 5 минут по телефону или фото.',
+  ignoreTitleTemplate: true,
 };
 
-const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
-
-const advantages = [
-  {
-    icon: 'package', title: 'Всё в одних руках — «под ключ»',
-    text: 'Не нужно искать отдельно резчиков, грузчиков и диагностов. Мы сами проверим стены, аккуратно вырежем или пробурим, разберём на удобные куски, упакуем в мешки и вывезем.',
-  },
-  {
-    icon: 'wrench', title: 'Чистовое бурение «на сухую» без воды и грязи',
-    text: 'Профессиональное оборудование для сухого алмазного сверления с пылеудалением. Можно спокойно делать отверстие под вытяжку или кондиционер даже в жилой комнате с дорогим ремонтом — ни капли воды не попадёт на стены и пол.',
-  },
-  {
-    icon: 'shield', title: 'Без анкеров и лишних дыр',
-    text: 'Обычные бурильщики прикручивают станину на толстые анкеры, оставляя дыры. Мы используем вакуумные присоски и распорки — керамогранит, плитка и обои останутся нетронутыми.',
-  },
-  {
-    icon: 'activity', title: 'Точная диагностика без разрушения',
-    text: 'Тепловизор, акустика, ревизионные камеры, георадар «Зонд-12е» и склерометр. Если течёт труба или уходит тепло — найдём проблему и вскроем одну плитку вместо всего пола.',
-  },
-  {
-    icon: 'sparkles', title: 'Чистота после работы',
-    text: 'Работаем с профессиональным пылеудалением и водосбором. После демонтажа сами убираем крупный строительный мусор — оставляем за собой порядок.',
-  },
-  {
-    icon: 'map-pin', title: 'Витебск и выезд по Беларуси и России',
-    text: 'Оперативно работаем по Витебску и области. На сложные и крупные объекты — георадар, водолазы, пруды и пляжи «под ключ» — выезжаем в любой регион.',
-  },
-];
-const advIcons: Record<string, string> = {
-  package: 'wrench', shield: 'shield', wrench: 'wrench', activity: 'activity',
-  sparkles: 'sparkles', 'map-pin': 'map-pin',
-};
-
-const promos = [
-  { badge: 'Новым клиентам', title: siteConfig.firstOrderDiscount, text: 'Чтобы вы могли убедиться в качестве нашей работы.' },
-  { badge: 'Прорабам и организациям', title: 'Спеццены по договору', text: 'Фиксируем скидку на регулярные объёмы для строителей, сантехников и организаций. Работаем по безналу.' },
-  { badge: 'Комплексом', title: 'Общая скидка на пакет', text: 'При заказе бурения или резки вместе с проверкой коммуникаций или вывозом мусора.' },
-];
-
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqItems.map((f) => ({
-    '@type': 'Question',
-    name: f.question,
-    acceptedAnswer: { '@type': 'Answer', text: f.answer },
-  })),
-};
 ---
 
-<Base
-  title={`${siteConfig.name} — ${siteConfig.tagline} в Витебске`}
-  description={`${siteConfig.tagline}. ${siteConfig.geo.primary}. Минимальный выезд от 80 BYN. Точную цену назовём за 5 минут по телефону или фото.`}
-  jsonLd={faqJsonLd}
->
+<PageLayout metadata={metadata}>
   <!-- Первый экран -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-badge">
-        <span class="status-dot"></span>
-        {siteConfig.status.text}
-      </div>
-      <h1>
-        Алмазное бурение, резка бетона, поиск течи и сложные работы <span class="accent">«под ключ»</span> в Витебске
-      </h1>
-      <p>
-        {siteConfig.geo.primary} — оперативный выезд от 80 BYN. Работаем чисто, без пыли и трещин
-        (сухое бурение, вакуумные присоски, тепловизор, георадар, водолазы).
-        На крупные и сложные объекты выезжаем в любой регион Беларуси и России.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href={siteConfig.phones.href}>Позвонить / Заказать выезд</a>
-        <a class="btn btn-ghost" href={siteConfig.messengers.viber} rel="noopener">Отправить фото в Viber</a>
-        <a class="btn btn-ghost" href={siteConfig.messengers.telegram} rel="noopener">Написать в Telegram</a>
-      </div>
-    </div>
-  </section>
+  <Hero
+    badge={siteConfig.status.text}
+    actions={[
+      { variant: 'primary', text: 'Позвонить / Заказать выезд', href: siteConfig.phones.href, icon: 'tabler:phone' },
+      { text: 'Отправить фото в Viber', href: siteConfig.messengers.viber, icon: 'tabler:brand-viber', target: '_blank' },
+      { text: 'Написать в Telegram', href: siteConfig.messengers.telegram, icon: 'tabler:brand-telegram', target: '_blank' },
+    ]}
+  >
+    <Fragment slot="title">
+      Алмазное бурение, резка бетона, поиск течи и сложные работы <span class="text-accent">«под ключ»</span> в Витебске
+    </Fragment>
+    <Fragment slot="subtitle">
+      Витебск и Витебская область — оперативный выезд от 80 BYN. Работаем чисто, без пыли и трещин (сухое бурение,
+      вакуумные присоски, тепловизор, георадар, водолазы). На крупные и сложные объекты выезжаем в любой регион
+      Беларуси и России.
+    </Fragment>
+  </Hero>
 
-  <!-- Услуги: 11 кружков -->
-  <section id="uslugi">
-    <div class="container">
-      <div class="section-head">
-        <h2>Наши услуги</h2>
-        <p>Нажмите на кружок — расскажем подробнее и назовём цену за 5 минут</p>
-      </div>
-      <div class="services-grid">
-        {services.map((s) => (
-          <a class="service-card" href={`${base}uslugi/${s.id}/`}>
-            <span class={`service-icon cat-${s.data.category}`}>
-              <Icon name={iconMap[s.id] ?? 'check-circle'} />
-            </span>
-            <h3>{s.data.label}</h3>
-            <span class="service-cat">{categoryLabels[s.data.category]}</span>
-            <span class="service-more">Подробнее →</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+  <!-- 11 кружков услуг -->
+  <ServiceCircles id="uslugi" />
 
   <!-- Преимущества -->
-  <section class="advantages" id="preimushchestva">
-    <div class="container">
-      <div class="section-head">
-        <h2>Почему выбирают нас</h2>
-        <p>Главные преимущества, за которые к нам возвращаются</p>
-      </div>
-      <div class="adv-grid">
-        {advantages.map((a) => (
-          <div class="adv-card">
-            <span class="adv-icon"><Icon name={advIcons[a.icon] ?? 'check-circle'} /></span>
-            <h3>{a.title}</h3>
-            <p>{a.text}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <Features3
+    id="preimushchestva"
+    title="Почему выбирают нас"
+    subtitle="Главные преимущества, за которые к нам возвращаются"
+    columns={2}
+    items={[
+      {
+        icon: 'tabler:package',
+        title: 'Всё в одних руках — «под ключ»',
+        description:
+          'Не нужно искать отдельно резчиков, грузчиков и диагностов. Мы сами проверим стены, аккуратно вырежем или пробурим, разберём на удобные куски, упакуем в мешки и вывезем.',
+      },
+      {
+        icon: 'tabler:vacuum-cleaner',
+        title: 'Чистовое бурение «на сухую» без воды и грязи',
+        description:
+          'Профессиональное оборудование для сухого алмазного сверления с пылеудалением. Можно бурить даже в жилой комнате с дорогим ремонтом — ни капли воды на стенах и полу.',
+      },
+      {
+        icon: 'tabler:shield-check',
+        title: 'Без анкеров и лишних дыр',
+        description:
+          'Обычные бурильщики прикручивают станину на толстые анкеры, оставляя дыры. Мы используем вакуумные присоски и распорки — керамогранит, плитка и обои останутся нетронутыми.',
+      },
+      {
+        icon: 'tabler:device-analytics',
+        title: 'Точная диагностика без разрушения',
+        description:
+          'Тепловизор, акустика, ревизионные камеры, георадар «Зонд-12е» и склерометр. Если течёт труба или уходит тепло — найдём проблему и вскроем одну плитку вместо всего пола.',
+      },
+      {
+        icon: 'tabler:sparkles',
+        title: 'Чистота после работы',
+        description:
+          'Работаем с профессиональным пылеудалением и водосбором. После демонтажа сами убираем крупный строительный мусор — оставляем за собой порядок.',
+      },
+      {
+        icon: 'tabler:map-pin',
+        title: 'Витебск и выезд по Беларуси и России',
+        description:
+          'Оперативно работаем по Витебску и области. На сложные и крупные объекты — георадар, водолазы, пруды и пляжи «под ключ» — выезжаем в любой регион.',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features3>
 
   <!-- Акции -->
-  <section class="promos">
-    <div class="container">
-      <div class="section-head">
-        <h2 style="color:#fff">Акции и выгодные условия</h2>
-        <p style="color:#c3c7d1">Прозрачные цены без мелкого шрифта</p>
+  <section id="akcii" class="py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl md:text-4xl font-bold font-heading text-heading">Акции и спецпредложения</h2>
       </div>
-      <div class="promos-grid">
-        {promos.map((p) => (
-          <div class="promo-card">
-            <span class="promo-badge">{p.badge}</span>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
-          </div>
-        ))}
+      <div class="grid gap-4 sm:gap-6 md:grid-cols-3 max-w-5xl mx-auto">
+        {
+          [
+            {
+              badge: 'Новым клиентам',
+              title: siteConfig.firstOrderDiscount,
+              text: 'Чтобы вы могли убедиться в качестве нашей работы.',
+            },
+            {
+              badge: 'Прорабам и организациям',
+              title: 'Спеццены по договору',
+              text: 'Фиксируем скидку на регулярные объёмы для строителей, сантехников и организаций. Работаем по безналу.',
+            },
+            {
+              badge: 'Комплексом',
+              title: 'Общая скидка на пакет',
+              text: 'При заказе бурения или резки вместе с проверкой коммуникаций или вывозом мусора.',
+            },
+          ].map((p) => (
+            <div class="rounded-2xl border border-primary/30 bg-primary/5 p-6 text-center">
+              <span class="text-xs font-semibold uppercase tracking-wide text-primary">{p.badge}</span>
+              <h3 class="mt-2 text-xl font-bold text-heading">{p.title}</h3>
+              <p class="mt-2 text-sm text-muted">{p.text}</p>
+            </div>
+          ))
+        }
       </div>
-      <div style="text-align:center;margin-top:28px">
-        <a class="btn btn-light" href={siteConfig.phones.href}>Зафиксировать скидку</a>
+      <div class="mt-8 text-center">
+        <a
+          href={siteConfig.phones.href}
+          class="inline-flex items-center rounded-lg bg-primary px-6 py-3 font-semibold text-white shadow-sm"
+        >
+          Зафиксировать скидку
+        </a>
       </div>
     </div>
   </section>
 
   <!-- Наши работы -->
-  <section id="raboty">
-    <div class="container">
-      <div class="section-head">
-        <h2>Наши работы</h2>
-        <p>Реальные объекты в Витебске и области — наведите или нажмите, чтобы рассмотреть</p>
-      </div>
-      <GalleryTabs />
-    </div>
-  </section>
+  <GalleryTabs id="raboty">
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </GalleryTabs>
 
   <!-- FAQ -->
-  <section style="background:#f7f6f2">
-    <div class="container">
-      <div class="section-head">
-        <h2>Частые вопросы</h2>
-        <p>Не нашли ответ — позвоните или напишите в мессенджер</p>
-      </div>
-      <FaqAccordion items={faqItems} />
-      <div style="text-align:center;margin-top:24px">
-        <a class="btn btn-outline" href={`${base}faq/`}>Все вопросы и ответы</a>
-      </div>
-    </div>
-  </section>
+  <FAQs
+    id="faq"
+    title="Частые вопросы"
+    subtitle="Отвечаем на то, что спрашивают чаще всего"
+    columns={1}
+    schema
+    items={faqItems.map((f) => ({ title: f.question, description: f.answer }))}
+  />
 
-  <!-- Финальный блок -->
-  <section>
-    <div class="container" style="max-width:860px">
-      <div class="cta-band">
-        <h2>Не знаете, какой прибор или диаметр нужен?</h2>
-        <p>Пришлите фото или видео задачи в Viber — подскажем и назовём точную цену за 5 минут.</p>
-        <div class="hero-actions">
-          <a class="btn btn-light" href={siteConfig.phones.href}>Позвонить</a>
-          <a class="btn btn-outline" href={siteConfig.messengers.viber} rel="noopener" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)">Отправить фото в Viber</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</Base>
+  <!-- Финальный блок захвата -->
+  <CallToAction
+    title="Не знаете, какой прибор или диаметр нужен?"
+    subtitle="Пришлите фото или видео задачи в Viber — подскажем и назовём точную цену за 5 минут."
+    actions={[
+      { variant: 'primary', text: 'Отправить фото в Viber', href: siteConfig.messengers.viber, icon: 'tabler:brand-viber', target: '_blank' },
+      { text: 'Позвонить', href: siteConfig.phones.href, icon: 'tabler:phone' },
+    ]}
+  />
+</PageLayout>

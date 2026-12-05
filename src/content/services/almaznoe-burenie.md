@@ -7,7 +7,7 @@ order: 1
 category: 'beton'
 cta: 'Узнать цену за отверстие'
 badge: 'Хит'
-related: ['rezka-i-demontazh', 'poisk-kommunikacij-v-stenah', 'georadar']
+related: ['rezka-i-demontazh', 'poisk-kommunikaciy-v-stenah', 'georadar']
 ---
 
 ## Ровные отверстия в бетоне, кирпиче и блоках без пыли и трещин

@@ -7,20 +7,44 @@ export interface GalleryItem {
   category: Exclude<GalleryCategory, 'all'>;
 }
 
-// ВНИМАНИЕ: сейчас в галерее стоковые фото (Pexels) — заменить на реальные
-// снимки с объектов и прописать подписи «место + задача» по ТЗ.
-// Оригиналы — в assets-src/works/, конвертация: `npm run images`.
+// Подписи по ТЗ: «место + задача и результат» в 2 строки.
+// Оригиналы — в assets-src/works/, конвертация в WebP — scripts/optimize-images.mjs.
+// TODO: заменить оставшиеся стоковые фото (diagnostika, voda) на реальные с объектов.
 export const galleryItems: GalleryItem[] = [
   {
-    src: '/images/works/burenie-1.webp',
-    alt: 'Бурение отверстия в стене',
-    caption: 'Алмазное бурение: ровное отверстие под коммуникации',
+    src: '/images/works/sverlenie-1.webp',
+    alt: 'Алмазное бурение ряда отверстий в бетонной стене',
+    caption: 'Витебск. Пробурили ряд отверстий в монолитной стене под коммуникации — ровно, без трещин и сколов',
     category: 'beton',
   },
   {
-    src: '/images/works/rezka-1.webp',
-    alt: 'Резка бетонного пола дисковой пилой',
-    caption: 'Резка бетона без ударов — стена и потолок без трещин',
+    src: '/images/works/burenie-3.webp',
+    alt: 'Бурение отверстий под ограждения в бетоне',
+    caption: 'Витебск. Бурение под ограждения — установка крепится строго вертикально, отверстия в одну линию',
+    category: 'beton',
+  },
+  {
+    src: '/images/works/sverlenie-3.webp',
+    alt: 'Алмазная коронка в процессе бурения бетона',
+    caption: 'Алмазное бурение железобетона: профессиональная коронка идёт через арматуру без ударов',
+    category: 'beton',
+  },
+  {
+    src: '/images/works/sverlenie-2.webp',
+    alt: 'Процесс алмазного бурения на объекте',
+    caption: 'Витебск. Бурение на стройке — работаем с водосбором, объект остаётся чистым',
+    category: 'beton',
+  },
+  {
+    src: '/images/works/sverlenie-4.webp',
+    alt: 'Бурение проёма в плите на зимнем объекте',
+    caption: 'Зимний объект. Бурим проём в плите пакетом отверстий двумя установками — работаем в любую погоду',
+    category: 'beton',
+  },
+  {
+    src: '/images/works/rezka-2.webp',
+    alt: 'Бурение проёма в монолитной стене пакетом отверстий',
+    caption: 'Проём в монолитной стене методом алмазного бурения — пакет отверстий без ударов и трещин',
     category: 'beton',
   },
   {
@@ -32,7 +56,7 @@ export const galleryItems: GalleryItem[] = [
   {
     src: '/images/works/osmotr-1.webp',
     alt: 'Обследование помещения с прибором',
-    caption: 'Видеоосмотр труб и скрытых полостей endоскопом',
+    caption: 'Видеоосмотр труб и скрытых полостей эндоскопом',
     category: 'diagnostika',
   },
   {
@@ -52,6 +76,6 @@ export const galleryItems: GalleryItem[] = [
 export const galleryTabs: { id: GalleryCategory; label: string }[] = [
   { id: 'all', label: 'Все работы' },
   { id: 'beton', label: 'Бетон: бурение и резка' },
-  { id: 'diagnostika', label: 'Поиск течи, труб и обследование' },
+  { id: 'diagnostika', label: 'Поиск течи и обследование' },
   { id: 'voda', label: 'Водолазы, пруды и пляжи' },
 ];

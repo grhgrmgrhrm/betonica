@@ -1,47 +1,63 @@
 ---
-import Base from '../layouts/Base.astro';
-import { siteConfig } from '../lib/siteConfig';
-const base = import.meta.env.BASE_URL;
+import PageLayout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import { siteConfig } from '~/lib/siteConfig';
+
+const metadata = {
+  title: 'Контакты — Бетоника Витебск',
+  description: `Позвоните или напишите в мессенджер: ${siteConfig.name}. ${siteConfig.geo.primary}. ${siteConfig.hours.text}.`,
+};
+
+const cards = [
+  {
+    title: 'Телефон',
+    lines: [
+      `<a class="text-2xl font-bold text-primary" href="${siteConfig.phones.href}">${siteConfig.phones.display}</a>`,
+      'Быстрее всего — позвонить или отправить фото задачи в мессенджер: оценим за 5 минут.',
+    ],
+  },
+  {
+    title: 'Мессенджеры',
+    lines: [
+      `<a class="text-primary hover:underline" href="${siteConfig.messengers.viber}" rel="noopener">Viber — оценка по фото</a>`,
+      `<a class="text-primary hover:underline" href="${siteConfig.messengers.telegram}" rel="noopener">Telegram</a>`,
+      `<a class="text-primary hover:underline" href="${siteConfig.messengers.whatsapp}" rel="noopener">WhatsApp</a>`,
+    ],
+  },
+  {
+    title: 'Режим работы',
+    lines: [siteConfig.hours.text, 'Выезд по Витебску — в течение 2 часов. По области — по договорённости.'],
+  },
+  {
+    title: 'Адрес и география',
+    lines: [
+      `<a class="text-primary hover:underline" href="${siteConfig.address.mapsUrl}" target="_blank" rel="noopener">${siteConfig.address.text}</a>`,
+      `${siteConfig.geo.primary}: ${siteConfig.geo.cities.join(', ')} и другие города области.`,
+      `На крупные и сложные объекты — любой регион Беларуси и России.`,
+    ],
+  },
+  {
+    title: 'Реквизиты',
+    lines: [siteConfig.legal.entity, siteConfig.legal.unp, siteConfig.legal.address, siteConfig.legal.reg],
+  },
+];
 ---
 
-<Base
-  title={`Контакты — ${siteConfig.name} в Витебске`}
-  description={`Позвоните или напишите в мессенджер: ${siteConfig.name}. ${siteConfig.geo.primary}. ${siteConfig.hours.text}.`}
->
-  <div class="page-hero">
-    <div class="container">
-      <div class="crumbs"><a href={base}>Главная</a> / Контакты</div>
-      <h1>Контакты</h1>
-      <p>{siteConfig.geo.primary} · {siteConfig.geo.russia}</p>
-    </div>
-  </div>
+<PageLayout metadata={metadata}>
+  <HeroText title="Контакты" subtitle={`${siteConfig.geo.primary} · выезд в любой регион Беларуси и России`} />
 
-  <div class="contact-cards">
-    <div class="contact-card">
-      <h3>Телефон</h3>
-      <p><a class="big-phone" href={siteConfig.phones.href}>{siteConfig.phones.display}</a></p>
-      <p>Быстрее всего — позвонить или отправить фото задачи в мессенджер: оценим за 5 минут.</p>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
+    <div class="grid gap-4 sm:gap-6 md:grid-cols-2">
+      {
+        cards.map((c) => (
+          <div class="rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm">
+            <h3 class="text-lg font-bold font-heading text-heading mb-3">{c.title}</h3>
+            {c.lines.map((line) => (
+              <p class="mb-2 text-sm text-muted last:mb-0" set:html={line} />
+            ))}
+          </div>
+        ))
+      }
     </div>
-
-    <div class="contact-card">
-      <h3>Мессенджеры</h3>
-      <p><a href={siteConfig.messengers.viber} rel="noopener">Viber</a></p>
-      <p><a href={siteConfig.messengers.telegram} rel="noopener">Telegram</a></p>
-      <p><a href={siteConfig.messengers.whatsapp} rel="noopener">WhatsApp</a></p>
-      <p><a href={siteConfig.messengers.max} rel="noopener">MAX</a></p>
-    </div>
-
-    <div class="contact-card">
-      <h3>Режим работы</h3>
-      <p>{siteConfig.hours.text}</p>
-      <p>Выезд по Витебску — в течение 2 часов. По области — по договорённости.</p>
-    </div>
-
-    <div class="contact-card">
-      <h3>Адрес и география</h3>
-      <p><a href={siteConfig.address.mapsUrl} target="_blank" rel="noopener" data-maps="1">{siteConfig.address.text}</a></p>
-      <p>{siteConfig.geo.primary}: {siteConfig.geo.cities.join(', ')} и другие города области.</p>
-      <p>{siteConfig.geo.russia}</p>
-    </div>
-  </div>
-</Base>
+  </section>
+</PageLayout>

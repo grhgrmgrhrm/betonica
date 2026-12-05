@@ -1,0 +1,138 @@
+---
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import { galleryItems, galleryTabs } from '~/data/gallery';
+
+// Единая галерея «Наши работы» с 4 табами-фильтрами и лайтбоксом (ТЗ 16).
+
+interface Props {
+  id?: string;
+  isDark?: boolean;
+  bg?: string;
+}
+
+const { id, isDark = false, bg = await Astro.slots.render('bg') } = Astro.props as Props & { bg?: string };
+const base = import.meta.env.BASE_URL;
+const asset = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
+---
+
+<WidgetWrapper id={id} isDark={isDark} containerClass="max-w-7xl mx-auto" bg={bg}>
+  <Headline
+    title="Наши работы"
+    subtitle="Реальные объекты в Витебске и области — фото и видео до и после"
+  />
+
+  <div class="mb-6 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Фильтр работ">
+    {
+      galleryTabs.map((tab, i) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          data-filter={tab.id}
+          class:list={[
+            'gallery-tab rounded-full border px-4 py-2 text-sm font-medium transition',
+            i === 0
+              ? 'active border-primary bg-primary text-white'
+              : 'border-gray-300 bg-white text-default hover:border-primary/60 dark:border-slate-600 dark:bg-slate-900',
+          ]}
+        >
+          {tab.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+    {
+      galleryItems.map((item) => (
+        <figure
+          class="gallery-card group cursor-pointer overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900 m-0"
+          data-category={item.category}
+          data-src={asset(item.src)}
+          data-alt={item.alt}
+        >
+          <img
+            src={asset(item.src)}
+            alt={item.alt}
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover transition group-hover:scale-105"
+          />
+          <figcaption class="p-3 text-xs sm:text-sm text-muted leading-snug">{item.caption}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</WidgetWrapper>
+
+<div
+  id="lightbox"
+  class="lightbox fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Просмотр фото"
+>
+  <button
+    id="lightbox-close"
+    type="button"
+    aria-label="Закрыть"
+    class="absolute right-4 top-4 text-4xl text-white/80 hover:text-white">&times;</button
+  >
+  <img id="lightbox-img" src="" alt="" class="max-h-[90vh] max-w-full rounded-lg object-contain" />
+</div>
+
+<script>
+  function initGallery() {
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.gallery-tab');
+    const cards = document.querySelectorAll<HTMLElement>('.gallery-card');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const closeBtn = document.getElementById('lightbox-close');
+    if (!tabs.length) return;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => {
+          t.classList.remove('active', 'border-primary', 'bg-primary', 'text-white');
+          t.classList.add('border-gray-300', 'bg-white');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active', 'border-primary', 'bg-primary', 'text-white');
+        tab.classList.remove('border-gray-300', 'bg-white');
+        tab.setAttribute('aria-selected', 'true');
+        const filter = tab.dataset.filter;
+        cards.forEach((card) => {
+          card.style.display = filter === 'all' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const src = card.dataset.src;
+        const alt = card.dataset.alt ?? '';
+        if (!src || !lightbox || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    const close = () => {
+      lightbox?.classList.add('hidden');
+      lightbox?.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+    closeBtn?.addEventListener('click', close);
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  }
+  initGallery();
+  document.addEventListener('astro:page-load', initGallery);
+</script>

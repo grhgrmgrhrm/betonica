@@ -1,8 +1,10 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
-import { siteConfig } from '../../lib/siteConfig';
+import PageLayout from '~/layouts/PageLayout.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import { siteConfig } from '~/lib/siteConfig';
+import { getPermalink } from '~/utils/permalinks';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
@@ -14,7 +16,6 @@ export async function getStaticPaths() {
 
 const { service } = Astro.props;
 const { Content } = await render(service);
-const base = import.meta.env.BASE_URL;
 
 const all = await getCollection('services');
 const byId = new Map(all.map((s) => [s.id, s]));
@@ -42,41 +43,63 @@ const breadcrumbJsonLd = {
     { '@type': 'ListItem', position: 3, name: service.data.label, item: `${siteConfig.domain}/uslugi/${service.id}/` },
   ],
 };
+
+const metadata = {
+  title: service.data.metaTitle,
+  description: service.data.description,
+  ignoreTitleTemplate: true,
+};
 ---
 
-<Base title={service.data.metaTitle} description={service.data.description} jsonLd={[serviceJsonLd, breadcrumbJsonLd]}>
-  <div class="page-hero">
-    <div class="container">
-      <div class="crumbs">
-        <a href={base}>Главная</a> / <a href={`${base}uslugi/`}>Услуги</a> / {service.data.label}
-      </div>
-      <h1>{service.data.title}</h1>
-      {service.data.badge && <p style="color:#fb923c;font-weight:700">{service.data.badge}</p>}
-    </div>
-  </div>
+<PageLayout metadata={metadata} jsonLd={[serviceJsonLd, breadcrumbJsonLd]}>
+  <HeroText title={service.data.title} badge={service.data.badge}>
+    <Fragment slot="subtitle">
+      <a href={getPermalink('/')} class="text-primary hover:underline">Главная</a>
+      {' / '}
+      <a href={getPermalink('/uslugi')} class="text-primary hover:underline">Услуги</a>
+      {' / '}
+      {service.data.label}
+    </Fragment>
+  </HeroText>
 
-  <article class="service-article">
+  <article
+    class="prose prose-lg dark:prose-invert max-w-3xl mx-auto px-4 sm:px-6 pb-8 prose-headings:font-heading prose-a:text-primary"
+  >
     <Content />
 
-    <div class="price-note">
-      <strong>{siteConfig.priceNote}</strong> Оплата — наличными или безналичным расчётом.
+    <div class="not-prose my-8 rounded-xl border border-primary/30 bg-primary/5 p-5">
+      <p class="font-semibold text-heading">{siteConfig.priceNote}</p>
+      <p class="mt-1 text-sm text-muted">Оплата — наличными или безналичным расчётом.</p>
     </div>
-
-    <div class="service-cta">
-      <a class="btn btn-primary" href={siteConfig.phones.href}>Позвонить</a>
-      <a class="btn btn-outline" href={siteConfig.messengers.viber} rel="noopener">Отправить фото в Viber</a>
-      <a class="btn btn-outline" href={siteConfig.messengers.telegram} rel="noopener">Написать в Telegram</a>
-    </div>
-
-    {related.length > 0 && (
-      <div class="related">
-        <h3>Похожие услуги</h3>
-        <div class="related-grid">
-          {related.map((r) => (
-            <a href={`${base}uslugi/${r.id}/`}>{r.data.label} →</a>
-          ))}
-        </div>
-      </div>
-    )}
   </article>
-</Base>
+
+  <CallToAction
+    title={service.data.cta}
+    subtitle="Позвоните или пришлите фото задачи в мессенджер — оценим за 5 минут."
+    actions={[
+      { variant: 'primary', text: 'Позвонить', href: siteConfig.phones.href, icon: 'tabler:phone' },
+      { text: 'Фото в Viber', href: siteConfig.messengers.viber, icon: 'tabler:brand-viber', target: '_blank' },
+      { text: 'Telegram', href: siteConfig.messengers.telegram, icon: 'tabler:brand-telegram', target: '_blank' },
+    ]}
+  />
+
+  {
+    related.length > 0 && (
+      <section class="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
+        <h3 class="text-xl font-bold font-heading text-heading mb-4">Похожие услуги</h3>
+        <ul class="flex flex-wrap gap-3 list-none p-0">
+          {related.map((r) => (
+            <li>
+              <a
+                href={getPermalink(`/uslugi/${r.id}`)}
+                class="inline-block rounded-full border border-primary/40 px-4 py-2 text-sm font-medium text-primary hover:bg-primary/10"
+              >
+                {r.data.label} →
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</PageLayout>

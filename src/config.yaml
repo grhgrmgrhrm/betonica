@@ -1,0 +1,71 @@
+site:
+  name: 'Бетоника Витебск'
+  # Временно GitHub Pages; при подключении домена: site -> https://betonika-vitebsk.by, base -> '/'
+  site: 'https://grhgrmgrhrm.github.io'
+  base: '/betonica/'
+  trailingSlash: true
+
+  googleSiteVerificationId: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: 'Алмазное бурение и резка бетона в Витебске — Бетоника'
+    template: '%s — Бетоника Витебск'
+  description: 'Алмазное бурение до Ø600 мм, резка и демонтаж бетона, поиск течей и коммуникаций, водолазные работы «под ключ» в Витебске и области. Выезд от 80 BYN.'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: 'Бетоника Витебск'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 630
+    type: website
+  twitter:
+    cardType: summary_large_image
+
+i18n:
+  language: ru
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+    postsPerPage: 6
+
+    post:
+      isEnabled: false
+      permalink: '/blog/%slug%'
+      robots:
+        index: true
+
+    list:
+      isEnabled: false
+      pathname: 'blog'
+      robots:
+        index: true
+
+    category:
+      isEnabled: false
+      pathname: 'category'
+      robots:
+        index: true
+
+    tag:
+      isEnabled: false
+      pathname: 'tag'
+      robots:
+        index: false
+
+    isRelatedPostsEnabled: false
+    relatedPostsCount: 4
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'light:only' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"
