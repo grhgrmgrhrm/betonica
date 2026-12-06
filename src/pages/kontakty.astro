@@ -8,6 +8,17 @@ const metadata = {
   description: `Позвоните или напишите в мессенджер: ${siteConfig.name}. ${siteConfig.geo.primary}. ${siteConfig.hours.text}.`,
 };
 
+const messengerLines = [
+  `<a class="text-primary hover:underline" href="${siteConfig.messengers.viber}" rel="noopener">Viber — оценка по фото</a>`,
+  `<a class="text-primary hover:underline" href="${siteConfig.messengers.whatsapp}" rel="noopener">WhatsApp</a>`,
+  ...(siteConfig.messengers.telegram
+    ? [`<a class="text-primary hover:underline" href="${siteConfig.messengers.telegram}" rel="noopener">Telegram</a>`]
+    : []),
+  ...(siteConfig.messengers.max
+    ? [`<a class="text-primary hover:underline" href="${siteConfig.messengers.max}" rel="noopener">MAX</a>`]
+    : []),
+];
+
 const cards = [
   {
     title: 'Телефон',
@@ -17,11 +28,10 @@ const cards = [
     ],
   },
   {
-    title: 'Мессенджеры',
+    title: 'Мессенджеры и почта',
     lines: [
-      `<a class="text-primary hover:underline" href="${siteConfig.messengers.viber}" rel="noopener">Viber — оценка по фото</a>`,
-      `<a class="text-primary hover:underline" href="${siteConfig.messengers.telegram}" rel="noopener">Telegram</a>`,
-      `<a class="text-primary hover:underline" href="${siteConfig.messengers.whatsapp}" rel="noopener">WhatsApp</a>`,
+      ...messengerLines,
+      `<a class="text-primary hover:underline" href="mailto:${siteConfig.email}">${siteConfig.email}</a>`,
     ],
   },
   {
@@ -38,7 +48,7 @@ const cards = [
   },
   {
     title: 'Реквизиты',
-    lines: [siteConfig.legal.entity, siteConfig.legal.unp, siteConfig.legal.address, siteConfig.legal.reg],
+    lines: [siteConfig.legal.entity, siteConfig.legal.unp, siteConfig.legal.address, siteConfig.legal.reg].filter(Boolean),
   },
 ];
 ---

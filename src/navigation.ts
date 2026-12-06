@@ -49,11 +49,16 @@ export const footerData = {
   secondaryLinks: [],
   socialLinks: [
     { ariaLabel: 'Viber', icon: 'tabler:brand-viber', href: siteConfig.messengers.viber },
-    { ariaLabel: 'Telegram', icon: 'tabler:brand-telegram', href: siteConfig.messengers.telegram },
+    { ariaLabel: 'WhatsApp', icon: 'tabler:brand-whatsapp', href: siteConfig.messengers.whatsapp },
+    ...(siteConfig.messengers.telegram
+      ? [{ ariaLabel: 'Telegram', icon: 'tabler:brand-telegram', href: siteConfig.messengers.telegram }]
+      : []),
     { ariaLabel: 'Позвонить', icon: 'tabler:phone', href: siteConfig.phones.href },
   ],
-  footNote: `
-    ${siteConfig.legal.entity} · ${siteConfig.legal.unp} · ${siteConfig.legal.address}<br/>
-    ${siteConfig.legal.reg} · ${siteConfig.hours.text}
-  `,
+  footNote: [
+    [siteConfig.legal.entity, siteConfig.legal.unp, siteConfig.legal.address].filter(Boolean).join(' · '),
+    [siteConfig.legal.reg, siteConfig.hours.text].filter(Boolean).join(' · '),
+  ]
+    .filter(Boolean)
+    .join('<br/>'),
 };

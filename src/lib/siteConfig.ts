@@ -1,7 +1,7 @@
 /**
  * Единый источник контактов и реквизитов.
- * ЗАГЛУШКИ: заменить телефоны, мессенджеры и юридические данные
- * перед публикацией сайта.
+ * Телефоны/мессенджеры/юрданные правятся только здесь.
+ * Пустая ссылка мессенджера = кнопка скрывается на сайте.
  */
 export const siteConfig = {
   name: 'Бетоника Витебск',
@@ -9,16 +9,18 @@ export const siteConfig = {
   domain: 'https://grhgrmgrhrm.github.io/betonica', // временно GH Pages; позже -> https://betonika-vitebsk.by
 
   phones: {
-    display: '+375 (XX) XXX-XX-XX',
-    href: 'tel:+375XXXXXXXXX',
-    whatsapp: 'https://wa.me/375XXXXXXXXX',
+    display: '+375 (29) 59-95-108',
+    href: 'tel:+375295995108',
+    whatsapp: 'https://wa.me/375295995108',
   },
 
+  email: 'vodolaz-stalker@yandex.by',
+
   messengers: {
-    viber: 'https://viber://chat?number=%2B375XXXXXXXXX',
-    telegram: 'https://t.me/USERNAME',
-    whatsapp: 'https://wa.me/375XXXXXXXXX',
-    max: 'https://max.ru/USERNAME',
+    viber: 'https://viber://chat?number=%2B375295995108',
+    telegram: 'https://t.me/Vitalyyd',
+    whatsapp: 'https://wa.me/375295995108',
+    max: '', // TODO: добавить ссылку MAX — кнопка скрыта, пока пусто
   },
 
   // Живой статус в шапке (можно выключить)
@@ -34,7 +36,7 @@ export const siteConfig = {
   },
 
   address: {
-    text: 'Витебск, ул. XXX, д. X (уточнить адрес)',
+    text: 'г. Витебск',
     mapsUrl: 'https://yandex.by/maps/?text=%D0%92%D0%B8%D1%82%D0%B5%D0%B1%D1%81%D0%BA',
   },
 
@@ -47,12 +49,12 @@ export const siteConfig = {
     ],
   },
 
-  // Юридические данные — ОБЯЗАТЕЛЬНО заменить перед публикацией (требование РБ для .by)
+  // Юридические данные (требование РБ для домена .by)
   legal: {
-    entity: 'ИП Иванов Иван Иванович',
-    unp: 'УНП 000000000',
-    reg: 'Свидетельство о регистрации № XXXXXX от XX.XX.XXXX',
-    address: '210000, г. Витебск, ул. XXX, д. X',
+    entity: 'ИП Элькин Виталий Эдуардович',
+    unp: 'УНП 300545287',
+    reg: '', // нет данных — строка скрыта, пока пусто
+    address: '', // нет данных — строка скрыта, пока пусто
   },
 
   priceNote: 'Минимальный выезд специалиста — от 80 BYN. Точную цену назовём за 5 минут по телефону или фото задачи.',

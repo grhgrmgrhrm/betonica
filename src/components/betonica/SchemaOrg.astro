@@ -22,8 +22,9 @@ const localBusiness = {
     addressLocality: 'Витебск',
     addressRegion: 'Витебская область',
     addressCountry: 'BY',
-    streetAddress: siteConfig.legal.address,
+    ...(siteConfig.legal.address ? { streetAddress: siteConfig.legal.address } : {}),
   },
+  email: siteConfig.email,
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
