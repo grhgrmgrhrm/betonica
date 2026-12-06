@@ -20,7 +20,6 @@ export const siteConfig = {
     viber: 'https://viber://chat?number=%2B375295995108',
     telegram: 'https://t.me/Vitalyyd',
     whatsapp: 'https://wa.me/375295995108',
-    max: '', // TODO: добавить ссылку MAX — кнопка скрыта, пока пусто
   },
 
   // Живой статус в шапке (можно выключить)

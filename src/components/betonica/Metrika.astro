@@ -40,7 +40,7 @@ const ymId = siteConfig.analytics.yandexMetrikaId;
           if (!a || typeof ym !== 'function') return;
           var href = a.getAttribute('href') || '';
           if (href.indexOf('tel:') === 0) ym(ymId, 'reachGoal', 'phone_click');
-          else if (/viber|t\.me|wa\.me|max\.ru/.test(href)) ym(ymId, 'reachGoal', 'click_messenger');
+          else if (/viber|t\.me|wa\.me/.test(href)) ym(ymId, 'reachGoal', 'click_messenger');
           else if (/maps/.test(href)) ym(ymId, 'reachGoal', 'click_map');
         });
       </script>
