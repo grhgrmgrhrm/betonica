@@ -92,6 +92,17 @@ const persistKey = `header-${Array.from(
           <Logo />
         </a>
         <div class="flex items-center lg:hidden">
+          {
+            actions.map(({ text, href, icon }) => (
+              <a
+                href={href}
+                class="inline-flex items-center gap-1 mr-1 px-2.5 py-3.5 max-[360px]:px-1.5 max-[360px]:py-3 rounded-full border border-gray-400 bg-transparent text-sm max-[360px]:text-xs font-medium text-default whitespace-nowrap hover:bg-gray-100 hover:border-gray-600"
+              >
+                {icon && <Icon name={icon} class="w-4 h-4 max-[360px]:hidden" />}
+                {text}
+              </a>
+            ))
+          }
           <ToggleMenu />
         </div>
       </div>

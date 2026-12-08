@@ -2,7 +2,9 @@ export interface Region {
   slug: string;
   /** Название города (именительный) */
   city: string;
-  /** Родительный падеж: «выезд в Полоцк» */
+  /** Винительный падеж: «выезд в Полоцк» */
+  acc: string;
+  /** Родительный падеж: «до Полоцка» */
   gen: string;
   /** Предложный падеж: «в Полоцке» */
   prep: string;
@@ -19,7 +21,8 @@ export const regions: Region[] = [
   {
     slug: 'vitebsk',
     city: 'Витебск',
-    gen: 'Витебск',
+    acc: 'Витебск',
+    gen: 'Витебска',
     prep: 'Витебске',
     lat: 55.1904,
     lng: 30.2049,
@@ -30,7 +33,8 @@ export const regions: Region[] = [
   {
     slug: 'polotsk',
     city: 'Полоцк',
-    gen: 'Полоцк',
+    acc: 'Полоцк',
+    gen: 'Полоцка',
     prep: 'Полоцке',
     lat: 55.4879,
     lng: 28.7856,
@@ -41,7 +45,8 @@ export const regions: Region[] = [
   {
     slug: 'novopolotsk',
     city: 'Новополоцк',
-    gen: 'Новополоцк',
+    acc: 'Новополоцк',
+    gen: 'Новополоцка',
     prep: 'Новополоцке',
     lat: 55.532,
     lng: 28.649,
@@ -52,7 +57,8 @@ export const regions: Region[] = [
   {
     slug: 'orsha',
     city: 'Орша',
-    gen: 'Оршу',
+    acc: 'Оршу',
+    gen: 'Орши',
     prep: 'Орше',
     lat: 54.5081,
     lng: 30.4172,
@@ -63,7 +69,8 @@ export const regions: Region[] = [
   {
     slug: 'lepel',
     city: 'Лепель',
-    gen: 'Лепель',
+    acc: 'Лепель',
+    gen: 'Лепеля',
     prep: 'Лепеле',
     lat: 54.879,
     lng: 28.699,
@@ -74,7 +81,8 @@ export const regions: Region[] = [
   {
     slug: 'glubokoe',
     city: 'Глубокое',
-    gen: 'Глубокое',
+    acc: 'Глубокое',
+    gen: 'Глубокого',
     prep: 'Глубоком',
     lat: 55.1378,
     lng: 27.6886,
@@ -85,7 +93,8 @@ export const regions: Region[] = [
   {
     slug: 'postavy',
     city: 'Поставы',
-    gen: 'Поставы',
+    acc: 'Поставы',
+    gen: 'Постав',
     prep: 'Поставах',
     lat: 55.1168,
     lng: 26.8326,
@@ -96,7 +105,8 @@ export const regions: Region[] = [
   {
     slug: 'beshenkovichi',
     city: 'Бешенковичи',
-    gen: 'Бешенковичи',
+    acc: 'Бешенковичи',
+    gen: 'Бешенковичей',
     prep: 'Бешенковичах',
     lat: 55.0444,
     lng: 29.4617,
@@ -107,7 +117,8 @@ export const regions: Region[] = [
   {
     slug: 'ulla',
     city: 'Улла',
-    gen: 'Уллу',
+    acc: 'Уллу',
+    gen: 'Уллы',
     prep: 'Улле',
     lat: 55.233,
     lng: 30.2,
@@ -118,6 +129,7 @@ export const regions: Region[] = [
   {
     slug: 'senno',
     city: 'Сенно',
+    acc: 'Сенно',
     gen: 'Сенно',
     prep: 'Сенно',
     lat: 54.8136,
@@ -129,7 +141,8 @@ export const regions: Region[] = [
   {
     slug: 'sharkovshchina',
     city: 'Шарковщина',
-    gen: 'Шарковщину',
+    acc: 'Шарковщину',
+    gen: 'Шарковщины',
     prep: 'Шарковщине',
     lat: 55.368,
     lng: 27.472,
@@ -140,7 +153,8 @@ export const regions: Region[] = [
   {
     slug: 'miory',
     city: 'Миоры',
-    gen: 'Миоры',
+    acc: 'Миоры',
+    gen: 'Миор',
     prep: 'Миорах',
     lat: 55.6232,
     lng: 27.6283,
@@ -151,7 +165,8 @@ export const regions: Region[] = [
   {
     slug: 'dokshitsy',
     city: 'Докшицы',
-    gen: 'Докшицы',
+    acc: 'Докшицы',
+    gen: 'Докшиц',
     prep: 'Докшицах',
     lat: 54.8928,
     lng: 27.7683,
@@ -165,16 +180,16 @@ export function regionFaq(region: Region) {
   const eta = region.distKm <= 60 ? 'в течение 1–2 часов' : 'в течение дня, чаще — за 2–4 часа';
   return [
     {
-      title: `Выезжаете ли в ${region.gen}?`,
+      title: `Выезжаете ли в ${region.acc}?`,
       description: `Да, работаем в ${region.prep} и по всему району. Расстояние от Витебска — около ${region.distKm} км. Выезд согласуем по телефону или по фото задачи.`,
     },
     {
-      title: `Сколько стоит выезд в ${region.gen}?`,
+      title: `Сколько стоит выезд в ${region.acc}?`,
       description:
         'Минимальный выезд специалиста — от 80 BYN. Точную цену с учётом задачи и удалённости назовём за 5 минут по телефону или по фотографиям объекта в мессенджере.',
     },
     {
-      title: `Как быстро вы приедете в ${region.gen}?`,
+      title: `Как быстро вы приедете в ${region.acc}?`,
       description: `При свободной бригаде — ${eta}. Срочные задачи (прорыв, течь, заблокированные коммуникации) стараемся закрывать в первую очередь.`,
     },
     {

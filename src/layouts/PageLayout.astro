@@ -5,7 +5,6 @@ import Footer from '~/components/widgets/Footer.astro';
 import { headerData, footerData } from '~/navigation';
 
 import type { MetaData } from '~/types';
-import MobileBar from '~/components/betonica/MobileBar.astro';
 
 export interface Props {
   metadata?: MetaData;
@@ -28,9 +27,8 @@ const { metadata, jsonLd } = Astro.props;
   }
   <slot name="announcement" />
   {Astro.slots.has('header') ? <slot name="header" /> : <Header {...headerData} isSticky />}
-  <main class="flex-1 pb-16 md:pb-0">
+  <main class="flex-1">
     <slot />
   </main>
   {Astro.slots.has('footer') ? <slot name="footer" /> : <Footer {...footerData} />}
-  <MobileBar />
 </Layout>
