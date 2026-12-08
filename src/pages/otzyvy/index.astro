@@ -1,0 +1,51 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { reviews } from '~/data/reviews';
+import { siteConfig } from '~/lib/siteConfig';
+
+const metadata = {
+  title: `Отзывы клиентов — ${siteConfig.name}`,
+  description:
+    'Отзывы о работе бригады: алмазное бурение, резка бетона, поиск течей и коммуникаций, георадар, водолазные работы в Витебске и области.',
+  ignoreTitleTemplate: true,
+};
+const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
+---
+
+<PageLayout metadata={metadata}>
+  <HeroText
+    title="Отзывы клиентов"
+    subtitle="Что говорят те, кому уже делали — частные клиенты, прорабы и организации Витебска и области."
+  />
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        reviews.map((r) => (
+          <figure class="rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 flex flex-col">
+            <div class="text-amber-400 tracking-wide" aria-label={`Оценка ${r.rating} из 5`}>
+              {stars(r.rating)}
+            </div>
+            <blockquote class="mt-3 text-sm text-default leading-relaxed flex-1">{r.text}</blockquote>
+            <figcaption class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-700">
+              <span class="block font-bold text-heading">{r.name}</span>
+              <span class="block text-sm text-muted">{r.meta}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <CallToAction
+    title="Станьте следующим довольным клиентом"
+    subtitle="Позвоните или пришлите фото задачи в мессенджер — оценим за 5 минут."
+    actions={[
+      { variant: 'primary', text: 'Позвонить', href: siteConfig.phones.href, icon: 'tabler:phone' },
+      { text: 'Фото в Viber', href: siteConfig.messengers.viber, icon: 'tabler:brand-viber', target: '_blank' },
+      { text: 'Telegram', href: siteConfig.messengers.telegram, icon: 'tabler:brand-telegram', target: '_blank' },
+    ]}
+  />
+</PageLayout>

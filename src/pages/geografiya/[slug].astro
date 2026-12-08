@@ -3,7 +3,9 @@ import PageLayout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import ReviewsSlider from '~/components/betonica/ReviewsSlider.astro';
 import { regions, regionFaq } from '~/data/regions';
+import { reviewsForCity } from '~/data/reviews';
 import { siteConfig } from '~/lib/siteConfig';
 
 export function getStaticPaths() {
@@ -75,6 +77,8 @@ const metadata = {
     items={faqItems}
     classes={{ container: 'max-w-3xl' }}
   />
+
+  <ReviewsSlider items={reviewsForCity(region.city)} title={`Отзывы: ${region.city} и область`} />
 
   <CallToAction
     title={`Нужна бригада в ${region.prep}?`}

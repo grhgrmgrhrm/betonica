@@ -6,6 +6,8 @@ import Hero2 from '~/components/widgets/Hero2.astro';
 import { siteConfig } from '~/lib/siteConfig';
 import { getPermalink } from '~/utils/permalinks';
 import { serviceImages } from '~/lib/serviceImages';
+import ReviewsSlider from '~/components/betonica/ReviewsSlider.astro';
+import { reviewsForService } from '~/data/reviews';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
@@ -71,6 +73,8 @@ const metadata = {
       <p class="mt-1 text-sm text-muted">Оплата — наличными или безналичным расчётом.</p>
     </div>
   </article>
+
+  <ReviewsSlider items={reviewsForService(service.id)} title={`Отзывы: ${service.data.label.toLowerCase()}`} />
 
   <CallToAction
     title={service.data.cta}

@@ -6,6 +6,8 @@ import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import ServiceCircles from '~/components/betonica/ServiceCircles.astro';
 import GalleryTabs from '~/components/betonica/GalleryTabs.astro';
+import ReviewsSlider from '~/components/betonica/ReviewsSlider.astro';
+import { reviews } from '~/data/reviews';
 import { faqItems } from '~/data/faq';
 import { siteConfig } from '~/lib/siteConfig';
 
@@ -111,6 +113,9 @@ const metadata = {
       <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
     </Fragment>
   </GalleryTabs>
+
+  <!-- Отзывы -->
+  <ReviewsSlider id="otzyvy" items={reviews.slice(0, 10)} subtitle="Что говорят те, кому уже делали" />
 
   <!-- FAQ -->
   <FAQs

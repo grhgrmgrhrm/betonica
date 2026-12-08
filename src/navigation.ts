@@ -7,6 +7,7 @@ export const headerData = {
     { text: 'Услуги', href: getPermalink('/uslugi') },
     { text: 'Наши работы', href: getPermalink('/#raboty') },
     { text: 'Цены', href: getPermalink('/#akcii') },
+    { text: 'Отзывы', href: getPermalink('/otzyvy') },
     { text: 'Вопросы', href: getPermalink('/faq') },
     { text: 'Контакты', href: getPermalink('/kontakty') },
   ],
@@ -35,6 +36,7 @@ export const footerData = {
       links: [
         { text: 'Наши работы', href: getPermalink('/#raboty') },
         { text: 'Цены', href: getPermalink('/#akcii') },
+        { text: 'Отзывы', href: getPermalink('/otzyvy') },
         { text: 'Частые вопросы', href: getPermalink('/faq') },
         { text: 'Контакты', href: getPermalink('/kontakty') },
       ],
