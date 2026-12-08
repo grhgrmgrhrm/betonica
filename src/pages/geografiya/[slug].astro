@@ -1,0 +1,88 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { regions, regionFaq } from '~/data/regions';
+import { siteConfig } from '~/lib/siteConfig';
+
+export function getStaticPaths() {
+  return regions.map((region) => ({ params: { slug: region.slug }, props: { region } }));
+}
+
+const { region } = Astro.props;
+const faqItems = regionFaq(region);
+
+const eta =
+  region.distKm <= 60 ? 'приезжаем в течение 1–2 часов' : 'выезжаем в течение дня';
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `Алмазное бурение и резка бетона в ${region.prep}`,
+  description: `Выезд бригады в ${region.gen}: бурение до Ø600 мм, резка и демонтаж, поиск коммуникаций и течей, водолазные работы.`,
+  url: `${siteConfig.domain}/geografiya/${region.slug}/`,
+  provider: { '@type': 'GeneralContractor', name: siteConfig.name },
+  areaServed: {
+    '@type': 'City',
+    name: region.city,
+    geo: { '@type': 'GeoCoordinates', latitude: region.lat, longitude: region.lng },
+  },
+};
+
+const metadata = {
+  title: `Алмазное бурение и резка бетона в ${region.prep} — выезд от 80 BYN | ${siteConfig.name}`,
+  description: `Алмазное бурение до Ø600 мм, резка и демонтаж бетона, поиск течей и коммуникаций, водолазные работы в ${region.prep} и районе. Выезд от 80 BYN, оценка по фото за 5 минут.`,
+  ignoreTitleTemplate: true,
+};
+---
+
+<PageLayout metadata={metadata} jsonLd={serviceJsonLd}>
+  <!-- OG-координаты региона (place:location) -->
+  <meta slot="head" property="place:location:latitude" content={String(region.lat)} />
+  <meta slot="head" property="place:location:longitude" content={String(region.lng)} />
+
+  <HeroText
+    title={`Алмазное бурение и резка бетона в ${region.prep}`}
+    subtitle={`${region.city} и весь район — ${eta}, минимальный выезд от 80 BYN. Работаем чисто: сухое бурение, вакуумные присоски, без пыли и трещин.`}
+  />
+
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 pb-8 prose prose-slate dark:prose-invert">
+    <h2>Что делаем в {region.prep}</h2>
+    <p>
+      Выполняем полный спектр работ с бетоном и водой: алмазное бурение отверстий до Ø600 мм под коммуникации,
+      вентиляцию и ограждения; резка проёмов и демонтаж конструкций; поиск скрытой проводки и коммуникаций в стенах;
+      поиск течей тепловизором; видеоосмотр труб и дымоходов; георадарное обследование; водолазные работы, чистка и
+      благоустройство прудов и пляжей.
+    </p>
+    <p>{region.blurb}</p>
+
+    <h2>Выезд и цены</h2>
+    <p>
+      Базируемся в Витебске — до {region.prep} около {region.distKm} км. Минимальный выезд специалиста — от 80 BYN,
+      точную цену называем до начала работ: пришлите фото задачи в Viber или Telegram, оценим за 5 минут. На объёмные
+      задачи ({region.gen} и район) приезжаем с полным комплектом: установка бурения, швонарезчик, приборы диагностики,
+      пылесос и генератор.
+    </p>
+    <p>
+      Работаем с частными лицами и организациями — по наличному и безналичному расчёту с договором. Для прорабов и
+      постоянных заказчиков фиксируем специальные цены.
+    </p>
+  </article>
+
+  <FAQs
+    title={`Вопросы про работу в ${region.prep}`}
+    items={faqItems}
+    classes={{ container: 'max-w-3xl' }}
+  />
+
+  <CallToAction
+    title={`Нужна бригада в ${region.prep}?`}
+    subtitle="Позвоните или пришлите фото задачи в мессенджер — оценим за 5 минут."
+    actions={[
+      { variant: 'primary', text: 'Позвонить', href: siteConfig.phones.href, icon: 'tabler:phone' },
+      { text: 'Фото в Viber', href: siteConfig.messengers.viber, icon: 'tabler:brand-viber', target: '_blank' },
+      { text: 'Telegram', href: siteConfig.messengers.telegram, icon: 'tabler:brand-telegram', target: '_blank' },
+    ]}
+  />
+</PageLayout>

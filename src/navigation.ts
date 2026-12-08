@@ -1,11 +1,12 @@
 import { getPermalink } from './utils/permalinks';
 import { siteConfig } from './lib/siteConfig';
+import { regions } from './data/regions';
 
 export const headerData = {
   links: [
     { text: 'Услуги', href: getPermalink('/uslugi') },
     { text: 'Наши работы', href: getPermalink('/#raboty') },
-    { text: 'Акции', href: getPermalink('/#akcii') },
+    { text: 'Цены', href: getPermalink('/#akcii') },
     { text: 'Вопросы', href: getPermalink('/faq') },
     { text: 'Контакты', href: getPermalink('/kontakty') },
   ],
@@ -33,17 +34,17 @@ export const footerData = {
       title: 'Сайт',
       links: [
         { text: 'Наши работы', href: getPermalink('/#raboty') },
-        { text: 'Акции', href: getPermalink('/#akcii') },
+        { text: 'Цены', href: getPermalink('/#akcii') },
         { text: 'Частые вопросы', href: getPermalink('/faq') },
         { text: 'Контакты', href: getPermalink('/kontakty') },
       ],
     },
     {
       title: 'География',
-      links: siteConfig.geo.cities.slice(0, 6).map((city) => ({
-        text: city,
-        href: getPermalink('/kontakty'),
-      })),
+      links: [
+        ...regions.map((r) => ({ text: r.city, href: getPermalink(`/geografiya/${r.slug}`) })),
+        { text: 'Все регионы', href: getPermalink('/geografiya') },
+      ],
     },
   ],
   secondaryLinks: [],

@@ -1,0 +1,55 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { regions } from '~/data/regions';
+import { siteConfig } from '~/lib/siteConfig';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: `География работ — ${siteConfig.geo.primary} | ${siteConfig.name}`,
+  description:
+    'Алмазное бурение, резка бетона, диагностика и водолазные работы: Витебск, Полоцк, Новополоцк, Орша и вся Витебская область. На крупные объекты выезжаем в любой регион Беларуси и России.',
+  ignoreTitleTemplate: true,
+};
+---
+
+<PageLayout metadata={metadata}>
+  <HeroText
+    title="География работ"
+    subtitle={`${siteConfig.geo.primary}. На крупные и сложные объекты выезжаем в любой регион Беларуси и России.`}
+  />
+
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 pb-12">
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 list-none p-0">
+      {
+        regions.map((region) => (
+          <li>
+            <a
+              href={getPermalink(`/geografiya/${region.slug}`)}
+              class="block rounded-xl border border-gray-200 dark:border-slate-700 p-5 hover:border-primary hover:shadow-md transition"
+            >
+              <span class="font-bold text-heading text-lg">{region.city}</span>
+              <span class="block text-sm text-muted mt-1">
+                {region.distKm === 0 ? 'базовый город' : `~${region.distKm} км от Витебска`}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8 text-muted text-center">
+      Нужен город, которого нет в списке? Позвоните — на крупные объекты выезжаем по всей Беларуси и в регионы России.
+    </p>
+  </section>
+
+  <CallToAction
+    title="Обсудим выезд в ваш регион"
+    subtitle="Позвоните или пришлите фото задачи в мессенджер — оценим за 5 минут."
+    actions={[
+      { variant: 'primary', text: 'Позвонить', href: siteConfig.phones.href, icon: 'tabler:phone' },
+      { text: 'Фото в Viber', href: siteConfig.messengers.viber, icon: 'tabler:brand-viber', target: '_blank' },
+      { text: 'Telegram', href: siteConfig.messengers.telegram, icon: 'tabler:brand-telegram', target: '_blank' },
+    ]}
+  />
+</PageLayout>

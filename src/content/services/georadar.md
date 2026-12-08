@@ -6,7 +6,6 @@ label: 'Поиск труб, кабелей и пустот под землей'
 order: 7
 category: 'inzheneriya'
 cta: 'Заказать обследование'
-badge: 'Приборы'
 related: ['vodolaznye-raboty', 'poisk-protechek', 'otkachka-vody']
 ---
 

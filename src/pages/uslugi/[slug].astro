@@ -2,9 +2,10 @@
 import { getCollection, render } from 'astro:content';
 import PageLayout from '~/layouts/PageLayout.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
+import Hero2 from '~/components/widgets/Hero2.astro';
 import { siteConfig } from '~/lib/siteConfig';
 import { getPermalink } from '~/utils/permalinks';
+import { serviceImages } from '~/lib/serviceImages';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
@@ -52,15 +53,13 @@ const metadata = {
 ---
 
 <PageLayout metadata={metadata} jsonLd={[serviceJsonLd, breadcrumbJsonLd]}>
-  <HeroText title={service.data.title} badge={service.data.badge}>
-    <Fragment slot="subtitle">
-      <a href={getPermalink('/')} class="text-primary hover:underline">Главная</a>
-      {' / '}
-      <a href={getPermalink('/uslugi')} class="text-primary hover:underline">Услуги</a>
-      {' / '}
-      {service.data.label}
-    </Fragment>
-  </HeroText>
+  <Hero2
+    title={service.data.title}
+    image={serviceImages[service.id] ?? serviceImages['almaznoe-burenie']}
+    actions={[
+      { variant: 'primary', text: siteConfig.phones.display, href: siteConfig.phones.href, icon: 'tabler:phone' },
+    ]}
+  />
 
   <article
     class="prose prose-lg dark:prose-invert max-w-3xl mx-auto px-4 sm:px-6 pb-8 prose-headings:font-heading prose-a:text-primary"

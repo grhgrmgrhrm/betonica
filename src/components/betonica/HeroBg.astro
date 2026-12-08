@@ -1,0 +1,102 @@
+---
+import Image from '~/components/common/Image.astro';
+import Button from '~/components/ui/Button.astro';
+
+import type { Hero as Props } from '~/types';
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline,
+  badge,
+
+  content = await Astro.slots.render('content'),
+  actions = await Astro.slots.render('actions'),
+  image,
+
+  id,
+} = Astro.props;
+---
+
+<section class="relative -mt-[76px] not-prose" {...id ? { id } : {}}>
+  <div class="absolute inset-0" aria-hidden="true">
+    {
+      image && typeof image !== 'string' && (
+        <Image
+          class="hero-bg-img absolute inset-0 w-full h-full object-cover"
+          widths={[640, 960, 1280, 1600]}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+          layout="fill"
+          fit="cover"
+          format="webp"
+          {...image}
+        />
+      )
+    }
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/60 to-slate-900/40"></div>
+  </div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="pt-[76px] pointer-events-none"></div>
+    <div class="py-16 md:py-24 lg:py-28 flex items-center min-h-[60vh] lg:min-h-[calc(100vh-5rem)]">
+      <div class="max-w-3xl text-center lg:text-left mx-auto lg:mx-0">
+        {
+          badge && (
+            <span class="inline-block mb-4 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+              {badge}
+            </span>
+          )
+        }
+        {
+          tagline && (
+            <p
+              class="text-base text-blue-200 font-bold tracking-wide uppercase intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter"
+              set:html={tagline}
+            />
+          )
+        }
+        {
+          title && (
+            <h1
+              class="text-4xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading text-white intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter"
+              set:html={title}
+            />
+          )
+        }
+        {
+          subtitle && (
+            <p
+              class="text-xl text-slate-200 mb-6 intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter"
+              set:html={subtitle}
+            />
+          )
+        }
+        {
+          actions && (
+            <div class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4 lg:justify-start lg:m-0 lg:max-w-7xl intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter">
+              {Array.isArray(actions) ? (
+                actions.map((action) => (
+                  <div class="flex w-full sm:w-auto">
+                    <Button {...(action || {})} class="w-full sm:mb-0" />
+                  </div>
+                ))
+              ) : (
+                <Fragment set:html={actions} />
+              )}
+            </div>
+          )
+        }
+        {content && <Fragment set:html={content} />}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* Внеслойный стиль: перекрывает `height:auto` из @layer astro.images,
+     иначе фоновое фото не тянется на всю высоту секции */
+  .hero-bg-img {
+    height: 100%;
+  }
+</style>

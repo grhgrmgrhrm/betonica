@@ -1,6 +1,6 @@
 ---
 import PageLayout from '~/layouts/PageLayout.astro';
-import Hero from '~/components/widgets/Hero.astro';
+import HeroBg from '~/components/betonica/HeroBg.astro';
 import Features3 from '~/components/widgets/Features3.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
@@ -20,23 +20,25 @@ const metadata = {
 
 <PageLayout metadata={metadata}>
   <!-- Первый экран -->
-  <Hero
+  <HeroBg
     badge={siteConfig.status.text}
+    image={{
+      src: '~/assets/images/hero-bg.jpg',
+      alt: 'Бригада с буровыми установками для алмазного бурения на объекте',
+    }}
     actions={[
-      { variant: 'primary', text: 'Позвонить / Заказать выезд', href: siteConfig.phones.href, icon: 'tabler:phone' },
-      { text: 'Отправить фото в Viber', href: siteConfig.messengers.viber, icon: 'tabler:brand-viber', target: '_blank' },
-      { text: 'Написать в Telegram', href: siteConfig.messengers.telegram, icon: 'tabler:brand-telegram', target: '_blank' },
+      { variant: 'primary', text: siteConfig.phones.display, href: siteConfig.phones.href, icon: 'tabler:phone' },
     ]}
   >
     <Fragment slot="title">
-      Алмазное бурение, резка бетона, поиск течи и сложные работы <span class="text-accent">«под ключ»</span> в Витебске
+      Алмазное бурение, резка бетона, поиск течи и сложные работы <span class="text-blue-300">«под ключ»</span> в Витебске
     </Fragment>
     <Fragment slot="subtitle">
       Витебск и Витебская область — оперативный выезд от 80 BYN. Работаем чисто, без пыли и трещин (сухое бурение,
       вакуумные присоски, тепловизор, георадар, водолазы). На крупные и сложные объекты выезжаем в любой регион
       Беларуси и России.
     </Fragment>
-  </Hero>
+  </HeroBg>
 
   <!-- 11 кружков услуг -->
   <ServiceCircles id="uslugi" />
@@ -91,49 +93,17 @@ const metadata = {
     </Fragment>
   </Features3>
 
-  <!-- Акции -->
-  <section id="akcii" class="py-12 md:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-8">
-        <h2 class="text-3xl md:text-4xl font-bold font-heading text-heading">Акции и спецпредложения</h2>
-      </div>
-      <div class="grid gap-4 sm:gap-6 md:grid-cols-3 max-w-5xl mx-auto">
-        {
-          [
-            {
-              badge: 'Новым клиентам',
-              title: siteConfig.firstOrderDiscount,
-              text: 'Чтобы вы могли убедиться в качестве нашей работы.',
-            },
-            {
-              badge: 'Прорабам и организациям',
-              title: 'Спеццены по договору',
-              text: 'Фиксируем скидку на регулярные объёмы для строителей, сантехников и организаций. Работаем по безналу.',
-            },
-            {
-              badge: 'Комплексом',
-              title: 'Общая скидка на пакет',
-              text: 'При заказе бурения или резки вместе с проверкой коммуникаций или вывозом мусора.',
-            },
-          ].map((p) => (
-            <div class="rounded-2xl border border-primary/30 bg-primary/5 p-6 text-center">
-              <span class="text-xs font-semibold uppercase tracking-wide text-primary">{p.badge}</span>
-              <h3 class="mt-2 text-xl font-bold text-heading">{p.title}</h3>
-              <p class="mt-2 text-sm text-muted">{p.text}</p>
-            </div>
-          ))
-        }
-      </div>
-      <div class="mt-8 text-center">
-        <a
-          href={siteConfig.phones.href}
-          class="inline-flex items-center rounded-lg bg-primary px-6 py-3 font-semibold text-white shadow-sm"
-        >
-          Зафиксировать скидку
-        </a>
-      </div>
-    </div>
-  </section>
+  <!-- CTA вместо акций — как на страницах услуг -->
+  <CallToAction
+    id="akcii"
+    title="Узнать цену"
+    subtitle="Позвоните или пришлите фото задачи в мессенджер — оценим за 5 минут."
+    actions={[
+      { variant: 'primary', text: 'Позвонить', href: siteConfig.phones.href, icon: 'tabler:phone' },
+      { text: 'Фото в Viber', href: siteConfig.messengers.viber, icon: 'tabler:brand-viber', target: '_blank' },
+      { text: 'Telegram', href: siteConfig.messengers.telegram, icon: 'tabler:brand-telegram', target: '_blank' },
+    ]}
+  />
 
   <!-- Наши работы -->
   <GalleryTabs id="raboty">

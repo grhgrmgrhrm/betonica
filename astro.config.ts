@@ -19,6 +19,7 @@ import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/uti
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+
 const hasExternalScripts = false;
 const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroIntegration)[] = []) =>
   hasExternalScripts ? (Array.isArray(items) ? items.map((item) => item()) : [items()]) : [];
@@ -132,7 +133,35 @@ export default defineConfig({
   },
 
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+      {
+        // Dev-only workaround: при trailingSlash:'always' (см. config.yaml) маршрут
+        // эндпоинта картинок принимает только `${base}_image/`, а <Image> в dev
+        // генерирует `${base}_image?...` — Astro 7.4 отвечает 404 ещё в своём
+        // trailingSlashMiddleware. Ставим наш rewrite первым в стеке (post-hook +
+        // unshift), чтобы он отработал до Astro. Прод не затронут — там статика.
+        name: 'dev-image-endpoint-trailing-slash',
+        apply: 'serve',
+        configureServer(server) {
+          return () => {
+            server.middlewares.stack.unshift({
+              route: '',
+              handle(req, _res, next) {
+                if (req.url) {
+                  const q = req.url.indexOf('?');
+                  const pathname = q === -1 ? req.url : req.url.slice(0, q);
+                  if (pathname.endsWith('/_image')) {
+                    req.url = `${pathname}/${q === -1 ? '' : req.url.slice(q)}`;
+                  }
+                }
+                next();
+              },
+            });
+          };
+        },
+      },
+    ],
     resolve: {
       alias: {
         '~': path.resolve(__dirname, './src'),

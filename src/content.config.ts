@@ -12,7 +12,6 @@ const servicesCollection = defineCollection({
     order: z.number(),
     category: z.enum(['beton', 'diagnostika', 'inzheneriya', 'vodoemy']),
     cta: z.string().default('Получить расчёт'),
-    badge: z.string().optional(),
     related: z.array(z.string()).default([]),
     image: z.string().optional(),
   }),

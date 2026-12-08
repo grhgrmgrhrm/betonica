@@ -6,7 +6,6 @@ label: 'Алмазное бурение (Ø до 600 мм)'
 order: 1
 category: 'beton'
 cta: 'Узнать цену за отверстие'
-badge: 'Хит'
 related: ['rezka-i-demontazh', 'poisk-kommunikaciy-v-stenah', 'georadar']
 ---
 

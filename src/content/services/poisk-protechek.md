@@ -6,7 +6,6 @@ label: 'Поиск течи труб и утечек тепла'
 order: 4
 category: 'diagnostika'
 cta: 'Вызвать специалиста с тепловизором'
-badge: 'Срочно'
 related: ['poisk-kommunikaciy-v-stenah', 'videodiagnostika', 'georadar']
 ---
 
