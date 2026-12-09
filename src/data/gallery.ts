@@ -48,14 +48,14 @@ export const galleryItems: GalleryItem[] = [
     category: 'beton',
   },
   {
-    src: '/images/works/teplovizor-1.webp',
-    alt: 'Тепловизор для поиска протечек',
+    src: '/images/works/teplovizor-2.webp',
+    alt: 'Тепловизионная съёмка дома — жёлто-красные пятна утечек тепла',
     caption: 'Поиск протечки и теплопотерь тепловизором — без вскрытия пола',
     category: 'diagnostika',
   },
   {
-    src: '/images/works/osmotr-1.webp',
-    alt: 'Обследование помещения с прибором',
+    src: '/images/works/osmotr-2.webp',
+    alt: 'Видеоосмотр труб ревизионной камерой',
     caption: 'Видеоосмотр труб и скрытых полостей эндоскопом',
     category: 'diagnostika',
   },

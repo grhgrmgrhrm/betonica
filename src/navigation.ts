@@ -2,11 +2,13 @@ import { getPermalink } from './utils/permalinks';
 import { siteConfig } from './lib/siteConfig';
 import { regions } from './data/regions';
 
+const home = getPermalink('/');
+
 export const headerData = {
   links: [
     { text: 'Услуги', href: getPermalink('/uslugi') },
-    { text: 'Наши работы', href: getPermalink('/#raboty') },
-    { text: 'Цены', href: getPermalink('/#akcii') },
+    { text: 'Наши работы', href: `${home}#raboty` },
+    { text: 'Цены', href: `${home}#akcii` },
     { text: 'Отзывы', href: getPermalink('/otzyvy') },
     { text: 'Вопросы', href: getPermalink('/faq') },
     { text: 'Контакты', href: getPermalink('/kontakty') },
@@ -34,8 +36,8 @@ export const footerData = {
     {
       title: 'Сайт',
       links: [
-        { text: 'Наши работы', href: getPermalink('/#raboty') },
-        { text: 'Цены', href: getPermalink('/#akcii') },
+        { text: 'Наши работы', href: `${home}#raboty` },
+        { text: 'Цены', href: `${home}#akcii` },
         { text: 'Отзывы', href: getPermalink('/otzyvy') },
         { text: 'Частые вопросы', href: getPermalink('/faq') },
         { text: 'Контакты', href: getPermalink('/kontakty') },
