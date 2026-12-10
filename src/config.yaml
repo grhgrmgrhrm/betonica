@@ -18,6 +18,7 @@ metadata:
     follow: true
   openGraph:
     site_name: 'Бетоника Витебск'
+    locale: ru_RU
     images:
       - url: '~/assets/images/default.png'
         width: 1200

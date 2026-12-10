@@ -1,5 +1,6 @@
 ---
-import Image from '~/components/common/Image.astro';
+import { Picture } from 'astro:assets';
+import { findImage } from '~/utils/images';
 import Button from '~/components/ui/Button.astro';
 
 import type { Hero as Props } from '~/types';
@@ -16,22 +17,25 @@ const {
 
   id,
 } = Astro.props;
+
+const heroSrc = image && typeof image !== 'string' ? await findImage(image.src) : null;
 ---
 
 <section class="relative -mt-[96px] not-prose" {...id ? { id } : {}}>
   <div class="absolute inset-0" aria-hidden="true">
     {
-      image && typeof image !== 'string' && (
-        <Image
+      heroSrc && typeof heroSrc === 'object' && (
+        <Picture
+          src={heroSrc}
+          alt={typeof image !== 'string' ? (image?.alt ?? '') : ''}
           class="hero-bg-img absolute inset-0 w-full h-full object-cover"
           widths={[640, 960, 1280, 1600]}
           sizes="100vw"
+          formats={['avif', 'webp']}
           loading="eager"
           fetchpriority="high"
           layout="fill"
           fit="cover"
-          format="webp"
-          {...image}
         />
       )
     }

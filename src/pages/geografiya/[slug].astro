@@ -7,6 +7,7 @@ import ReviewsSlider from '~/components/betonica/ReviewsSlider.astro';
 import { regions, regionFaq } from '~/data/regions';
 import { reviewsForCity } from '~/data/reviews';
 import { siteConfig } from '~/lib/siteConfig';
+import { getPermalink } from '~/utils/permalinks';
 
 export function getStaticPaths() {
   return regions.map((region) => ({ params: { slug: region.slug }, props: { region } }));
@@ -32,6 +33,16 @@ const serviceJsonLd = {
   },
 };
 
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${siteConfig.domain}/` },
+    { '@type': 'ListItem', position: 2, name: 'География работ', item: `${siteConfig.domain}/geografiya/` },
+    { '@type': 'ListItem', position: 3, name: region.city },
+  ],
+};
+
 const metadata = {
   title: `Алмазное бурение и резка бетона в ${region.prep} — выезд от 80 BYN | ${siteConfig.name}`,
   description: `Алмазное бурение до Ø600 мм, резка и демонтаж бетона, поиск течей и коммуникаций, водолазные работы в ${region.prep} и районе. Выезд от 80 BYN, оценка по фото за 5 минут.`,
@@ -39,7 +50,7 @@ const metadata = {
 };
 ---
 
-<PageLayout metadata={metadata} jsonLd={serviceJsonLd}>
+<PageLayout metadata={metadata} jsonLd={[serviceJsonLd, breadcrumbJsonLd]}>
   <!-- OG-координаты региона (place:location) -->
   <meta slot="head" property="place:location:latitude" content={String(region.lat)} />
   <meta slot="head" property="place:location:longitude" content={String(region.lng)} />
@@ -51,13 +62,43 @@ const metadata = {
 
   <article class="max-w-3xl mx-auto px-4 sm:px-6 pb-8 prose prose-slate dark:prose-invert">
     <h2>Что делаем в {region.prep}</h2>
-    <p>
-      Выполняем полный спектр работ с бетоном и водой: алмазное бурение отверстий до Ø600 мм под коммуникации,
-      вентиляцию и ограждения; резка проёмов и демонтаж конструкций; поиск скрытой проводки и коммуникаций в стенах;
-      поиск течей тепловизором; видеоосмотр труб и дымоходов; георадарное обследование; водолазные работы, чистка и
-      благоустройство прудов и пляжей.
-    </p>
     <p>{region.blurb}</p>
+    <ul>
+      <li>
+        <a href={getPermalink('/uslugi/almaznoe-burenie')}>Алмазное бурение</a> — отверстия до Ø600 мм под коммуникации,
+        вентиляцию, розетки и ограждения, без ударов и пыли
+      </li>
+      <li>
+        <a href={getPermalink('/uslugi/rezka-i-demontazh')}>Резка и демонтаж бетона</a> — проёмы в стенах и перекрытиях,
+        демонтаж конструкций, штробление
+      </li>
+      <li>
+        <a href={getPermalink('/uslugi/poisk-kommunikaciy-v-stenah')}>Поиск коммуникаций в стенах</a> — проводка, трубы
+        и арматура перед бурением и ремонтом
+      </li>
+      <li>
+        <a href={getPermalink('/uslugi/poisk-protechek')}>Поиск течей и теплопотерь</a> — тепловизорная диагностика
+        домов, кровель и инженерных сетей
+      </li>
+      <li>
+        <a href={getPermalink('/uslugi/videodiagnostika')}>Видеодиагностика труб</a> — осмотр канализации, дымоходов
+        и скважин ревизионной камерой
+      </li>
+      <li>
+        <a href={getPermalink('/uslugi/georadar')}>Георадарное обследование</a> — грунт, пустоты и коммуникации
+        до глубины нескольких метров
+      </li>
+      <li>
+        <a href={getPermalink('/uslugi/vodolaznye-raboty')}>Водолазные работы</a>, <a href={getPermalink('/uslugi/prudy')}>пруды</a>,
+        <a href={getPermalink('/uslugi/plyazhi')}>пляжи</a> и <a href={getPermalink('/uslugi/fontany')}>фонтаны</a> — чистка,
+        благоустройство и обслуживание водоёмов
+      </li>
+    </ul>
+
+    <h2>Типовые задачи в {region.prep}</h2>
+    <ul>
+      {region.tasks.map((task) => <li>{task}</li>)}
+    </ul>
 
     <h2>Выезд и цены</h2>
     <p>
@@ -75,6 +116,7 @@ const metadata = {
   <FAQs
     title={`Вопросы про работу в ${region.prep}`}
     items={faqItems}
+    schema
     classes={{ container: 'max-w-3xl' }}
   />
 
