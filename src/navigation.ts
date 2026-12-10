@@ -62,7 +62,7 @@ export const footerData = {
   ],
   footNote: [
     [siteConfig.legal.entity, siteConfig.legal.unp, siteConfig.legal.address].filter(Boolean).join(' · '),
-    [siteConfig.legal.reg, siteConfig.hours.text].filter(Boolean).join(' · '),
+    [siteConfig.legal.reg].filter(Boolean).join(' · '),
   ]
     .filter(Boolean)
     .join('<br/>'),
