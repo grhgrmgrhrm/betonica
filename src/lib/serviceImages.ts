@@ -51,4 +51,8 @@ export const serviceImages: Record<string, ServiceImage> = {
     src: '~/assets/images/services/fontany.jpg',
     alt: 'Декоративный водопад из камня, построенный у водоёма',
   },
+  'burenie-skvazhin': {
+    src: '~/assets/images/services/burenie-skvazhin.webp',
+    alt: 'Шнековый бур в скважине — бурение скважины на воду',
+  },
 };

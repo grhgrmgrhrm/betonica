@@ -10,6 +10,7 @@
 - [Поиск течей и теплопотерь](https://grhgrmgrhrm.github.io/betonica/uslugi/poisk-protechek/): тепловизорная диагностика домов, кровель и сетей
 - [Видеодиагностика труб](https://grhgrmgrhrm.github.io/betonica/uslugi/videodiagnostika/): осмотр канализации, дымоходов и скважин камерой
 - [Георадарное обследование](https://grhgrmgrhrm.github.io/betonica/uslugi/georadar/): грунт, пустоты, коммуникации
+- [Бурение скважин](https://grhgrmgrhrm.github.io/betonica/uslugi/burenie-skvazhin/): скважины на воду, проверка грунтов и уплотнения перед строительством
 - [Водолазные работы](https://grhgrmgrhrm.github.io/betonica/uslugi/vodolaznye-raboty/), [пруды](https://grhgrmgrhrm.github.io/betonica/uslugi/prudy/), [пляжи](https://grhgrmgrhrm.github.io/betonica/uslugi/plyazhi/), [фонтаны](https://grhgrmgrhrm.github.io/betonica/uslugi/fontany/), [откачка воды](https://grhgrmgrhrm.github.io/betonica/uslugi/otkachka-vody/)
 
 ## География
