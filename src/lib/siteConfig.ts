@@ -12,6 +12,11 @@ export const siteConfig = {
     display: '+375 (29) 59-95-108',
     href: 'tel:+375295995108',
     whatsapp: 'https://wa.me/375295995108',
+    second: {
+      display: '+7 (920) 304-68-00',
+      href: 'tel:+79203046800',
+      note: 'WhatsApp, Telegram и MAX на этом номере',
+    },
   },
 
   email: 'vodolaz-stalker@yandex.by',

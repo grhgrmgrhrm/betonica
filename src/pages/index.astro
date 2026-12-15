@@ -24,21 +24,29 @@ const metadata = {
   <!-- Первый экран -->
   <HeroBg
     badge={siteConfig.status.text}
+    tagline="На рынке с 1999 года"
     image={{
       src: '~/assets/images/hero-bg.jpg',
       alt: 'Бригада с буровыми установками для алмазного бурения на объекте',
     }}
     actions={[
       { variant: 'primary', text: siteConfig.phones.display, href: siteConfig.phones.href, icon: 'tabler:phone' },
+      {
+        variant: 'secondary',
+        text: siteConfig.phones.second.display,
+        href: siteConfig.phones.second.href,
+        icon: 'tabler:phone',
+        class: 'bg-white! text-gray-900! border-white! hover:bg-gray-200!',
+      },
     ]}
   >
     <Fragment slot="title">
       Алмазное бурение, резка бетона, поиск течи и сложные работы <span class="text-blue-300">«под ключ»</span> в Витебске
     </Fragment>
     <Fragment slot="subtitle">
-      Витебск и Витебская область — оперативный выезд от 80 BYN. Работаем чисто, без пыли и трещин (сухое бурение,
-      вакуумные присоски, тепловизор, георадар, водолазы). На крупные и сложные объекты выезжаем в любой регион
-      Беларуси и России.
+      Витебск и Витебская область — оперативный выезд от 80 BYN. Работаем чисто, без пыли и грязи: сухое бурение,
+      тепловизионные работы, георадарные работы, водолазная работа. На крупные и сложные объекты выезжаем в любой
+      регион Беларуси и России.
     </Fragment>
   </HeroBg>
 
@@ -74,7 +82,7 @@ const metadata = {
         icon: 'tabler:device-analytics',
         title: 'Точная диагностика без разрушения',
         description:
-          'Тепловизор, акустика, ревизионные камеры, георадар «Зонд-12е» и склерометр. Если течёт труба или уходит тепло — найдём проблему и вскроем одну плитку вместо всего пола.',
+          'Тепловизор, ревизионные камеры, георадар «Зонд-12е», магнитометр, глубинные металлоискатели, гидролокатор, склерометр и малые шнековые буровые установки. Если течёт труба или уходит тепло — найдём проблему и вскроем одну плитку вместо всего пола.',
       },
       {
         icon: 'tabler:sparkles',
@@ -101,8 +109,9 @@ const metadata = {
     title="Узнать цену"
     subtitle="Позвоните или пришлите фото задачи в мессенджер — оценим за 5 минут."
     actions={[
-      { variant: 'primary', text: 'Позвонить', href: siteConfig.phones.href, icon: 'tabler:phone' },
-      { text: 'Фото в Viber', href: siteConfig.messengers.viber, icon: 'tabler:brand-viber' },
+      { variant: 'primary', text: siteConfig.phones.display, href: siteConfig.phones.href },
+      { text: siteConfig.phones.second.display, href: siteConfig.phones.second.href },
+      { text: 'Viber', href: siteConfig.messengers.viber, icon: 'tabler:brand-viber' },
       { text: 'Telegram', href: siteConfig.messengers.telegram, icon: 'tabler:brand-telegram', target: '_blank' },
     ]}
   />

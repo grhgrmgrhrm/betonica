@@ -7,7 +7,9 @@ import { siteConfig } from '~/lib/siteConfig';
 import { getPermalink } from '~/utils/permalinks';
 import { serviceImages } from '~/lib/serviceImages';
 import ReviewsSlider from '~/components/betonica/ReviewsSlider.astro';
+import ServiceWorks from '~/components/betonica/ServiceWorks.astro';
 import { reviewsForService } from '~/data/reviews';
+import { serviceWorks } from '~/data/serviceWorks';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
@@ -73,6 +75,8 @@ const metadata = {
       <p class="mt-1 text-sm text-muted">Оплата — наличными или безналичным расчётом.</p>
     </div>
   </article>
+
+  {serviceWorks[service.id] && <ServiceWorks items={serviceWorks[service.id]} />}
 
   <ReviewsSlider items={reviewsForService(service.id)} title={`Отзывы: ${service.data.label.toLowerCase()}`} />
 

@@ -1,0 +1,28 @@
+---
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import type { WorkItem } from '~/data/serviceWorks';
+
+interface Props {
+  items: WorkItem[];
+  id?: string;
+}
+
+const { items, id } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const asset = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
+---
+
+<WidgetWrapper id={id} containerClass="max-w-7xl mx-auto">
+  <Headline title="Наши работы" subtitle="Реальные объекты и результаты" />
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+    {
+      items.map((item) => (
+        <figure class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900 m-0">
+          <img src={asset(item.src)} alt={item.alt} loading="lazy" class="aspect-[4/3] w-full object-cover" />
+          <figcaption class="p-3 text-xs sm:text-sm text-muted leading-snug">{item.caption}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</WidgetWrapper>
