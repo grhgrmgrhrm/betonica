@@ -88,7 +88,7 @@ export const serviceWorks: Record<string, WorkItem[]> = {
   videodiagnostika: [
     {
       src: '/images/works/videodiagnostika-1.webp',
-      alt: 'Видеодиагностика трубы — кабель камеры вводится в канализационный люк',
+      alt: 'Ревизионная камера с монитором у открытого колодца — видеодиагностика трубы',
       caption: 'Камера в трубе: видим засор, трещину и уклон в реальном времени',
     },
     {
