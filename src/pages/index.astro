@@ -30,12 +30,11 @@ const metadata = {
       alt: 'Бригада с буровыми установками для алмазного бурения на объекте',
     }}
     actions={[
-      { variant: 'primary', text: siteConfig.phones.display, href: siteConfig.phones.href, icon: 'tabler:phone' },
+      { variant: 'primary', text: siteConfig.phones.display, href: siteConfig.phones.href },
       {
         variant: 'secondary',
         text: siteConfig.phones.second.display,
         href: siteConfig.phones.second.href,
-        icon: 'tabler:phone',
         class: 'bg-white! text-gray-900! border-white! hover:bg-gray-200!',
       },
     ]}
@@ -142,7 +141,7 @@ const metadata = {
     subtitle="Пришлите фото или видео задачи в Viber — подскажем и назовём точную цену за 5 минут."
     actions={[
       { variant: 'primary', text: 'Отправить фото в Viber', href: siteConfig.messengers.viber, icon: 'tabler:brand-viber' },
-      { text: 'Позвонить', href: siteConfig.phones.href, icon: 'tabler:phone' },
+      { text: 'Позвонить', href: siteConfig.phones.href },
     ]}
   />
 </PageLayout>

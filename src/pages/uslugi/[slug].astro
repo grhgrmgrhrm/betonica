@@ -61,7 +61,7 @@ const metadata = {
     title={service.data.title}
     image={serviceImages[service.id] ?? serviceImages['almaznoe-burenie']}
     actions={[
-      { variant: 'primary', text: siteConfig.phones.display, href: siteConfig.phones.href, icon: 'tabler:phone' },
+      { variant: 'primary', text: siteConfig.phones.display, href: siteConfig.phones.href },
     ]}
   />
 
@@ -84,7 +84,7 @@ const metadata = {
     title={service.data.cta}
     subtitle="Позвоните или пришлите фото задачи в мессенджер — оценим за 5 минут."
     actions={[
-      { variant: 'primary', text: 'Позвонить', href: siteConfig.phones.href, icon: 'tabler:phone' },
+      { variant: 'primary', text: 'Позвонить', href: siteConfig.phones.href },
       { text: 'Фото в Viber', href: siteConfig.messengers.viber, icon: 'tabler:brand-viber' },
       { text: 'Telegram', href: siteConfig.messengers.telegram, icon: 'tabler:brand-telegram', target: '_blank' },
     ]}

@@ -17,7 +17,6 @@ export const headerData = {
     {
       text: siteConfig.phones.display,
       href: siteConfig.phones.href,
-      icon: 'tabler:phone',
     },
   ],
 };
